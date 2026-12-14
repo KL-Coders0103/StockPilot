@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #2A0E00;
+  --color-brown: #5A1F00;
+  --color-rust: #A63A00;
+  --color-orange: #FF6A00;
+  --color-peach: #FFB36B;
+  --color-cream: #FFE2C2;
+}
