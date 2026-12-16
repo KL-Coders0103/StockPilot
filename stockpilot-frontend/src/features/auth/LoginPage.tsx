@@ -1,10 +1,11 @@
+// frontend/src/features/auth/LoginPage.tsx
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import { api } from '../../services/api';
-import { useAuthStore } from '../../store/authStore';
-import Button from '../../components/Button';
-import Input from '../../components/Input';
+import { useAuthStore, defaultLandingFor } from '../../store/authStore';
+import Button from '../../components/UI/Button';
+import Input from '../../components/UI/Input';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -12,6 +13,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const setAuth = useAuthStore((s) => s.setAuth);
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -28,13 +30,24 @@ export default function LoginPage() {
         role: data.role,
         principalType: data.principalType,
       });
-      if (data.role === 'CASHIER') navigate('/app/pos');
-      else navigate('/app/dashboard');
+
+      // If RouteGuard redirected here from a protected page, go back there
+      const from = (location.state as { from?: string } | null)?.from;
+      navigate(from ?? defaultLandingFor(data.principalType, data.role), {
+        replace: true,
+      });
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
-        setError(err.response?.data?.message || 'Login failed');
+        // US-AUTH-02: never reveal whether the email exists
+        if (err.response?.status === 401) {
+          setError('Invalid email or password.');
+        } else if (!err.response) {
+          setError('Cannot reach server. Check your connection.');
+        } else {
+          setError(err.response.data?.message || 'Login failed.');
+        }
       } else {
-        setError('Login failed');
+        setError('Login failed.');
       }
     } finally {
       setLoading(false);
@@ -43,18 +56,60 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-(--color-bg)">
-      <form onSubmit={onSubmit} className="bg-(--color-surface) p-8 rounded-xl shadow-lg w-full max-w-md">
-        <h1 className="text-2xl font-bold text-(--color-text) mb-6">StockPilot Login</h1>
-        {error && <div className="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm">{error}</div>}
-        <Input label="Email" type="email" value={email}
-          onChange={(e) => setEmail(e.target.value)} required />
-        <Input label="Password" type="password" value={password}
-          onChange={(e) => setPassword(e.target.value)} required />
-        <Button type="submit" loading={loading} className="w-full">Sign In</Button>
+      <form
+        onSubmit={onSubmit}
+        className="bg-(--color-surface) p-8 rounded-xl shadow-lg w-full max-w-md"
+      >
+        <h1 className="text-2xl font-bold text-(--color-text) mb-6">
+          StockPilot Login
+        </h1>
+
+        {error && (
+          <div
+            role="alert"
+            className="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm"
+          >
+            {error}
+          </div>
+        )}
+
+        <Input
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <Input
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+
+        <Button type="submit" loading={loading} className="w-full">
+          Sign In
+        </Button>
+
         <div className="text-center mt-4 text-sm space-y-2">
-          <div><Link to="/forgot-password" className="text-orange hover:underline">Forgot password?</Link></div>
-          <div><Link to="/register" className="text-orange hover:underline">Create account</Link></div>
-          <div><Link to="/portal/login" className="text-orange hover:underline">Supplier/Customer Portal</Link></div>
+          <div>
+            <Link to="/forgot-password" className="text-orange hover:underline">
+              Forgot password?
+            </Link>
+          </div>
+          <div>
+            <Link to="/register" className="text-orange hover:underline">
+              Create account
+            </Link>
+          </div>
+          <div>
+            <Link to="/portal/login" className="text-orange hover:underline">
+              Supplier/Customer Portal
+            </Link>
+          </div>
         </div>
       </form>
     </div>

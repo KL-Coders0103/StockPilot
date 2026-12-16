@@ -1,6 +1,7 @@
-import { Navigate } from 'react-router-dom';
-import { useAuthStore } from '../store/authStore';
-import type { Role, PrincipalType } from '../store/authStore';
+// frontend/src/components/RouteGuard.tsx
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuthStore } from "../store/authStore";
+import type { Role, PrincipalType } from "../store/authStore";
 
 interface Props {
   allowedRoles?: Role[];
@@ -8,17 +9,39 @@ interface Props {
   children: React.ReactNode;
 }
 
-export default function RouteGuard({ allowedRoles, allowedPortal, children }: Props) {
-  const { accessToken, role, principalType } = useAuthStore();
+export default function RouteGuard({
+  allowedRoles,
+  allowedPortal,
+  children,
+}: Props) {
+  const { accessToken, role, principalType, hydrated } = useAuthStore();
+  const location = useLocation();
 
-  if (!accessToken) {
-    return <Navigate to="/login" replace />;
+  if (!hydrated) return null;
+
+  // Not logged in → send to correct login page
+  if (!accessToken || !principalType) {
+    const isPortal =
+      allowedPortal === "SUPPLIER_PORTAL" ||
+      allowedPortal === "CUSTOMER_PORTAL";
+    return (
+      <Navigate
+        to={isPortal ? "/portal/login" : "/login"}
+        state={{ from: location.pathname }}
+        replace
+      />
+    );
   }
+
+  // Wrong portal (e.g. supplier token on business route)
   if (allowedPortal && principalType !== allowedPortal) {
     return <Navigate to="/403" replace />;
   }
-  if (allowedRoles && role && !allowedRoles.includes(role)) {
+
+  // Wrong role (business members only)
+  if (allowedRoles && (!role || !allowedRoles.includes(role))) {
     return <Navigate to="/403" replace />;
   }
+
   return <>{children}</>;
 }
