@@ -1,12 +1,14 @@
-// frontend/src/App.tsx
+
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from './features/auth/LoginPage';
 import RegisterPage from './features/auth/RegisterPage';
 import PortalLoginPage from './features/auth/PortalLoginPage';
+import ForgotPasswordPage from './features/auth/ForgotPasswordPage';
 import RouteGuard from './components/RouteGuard';
 import BusinessLayout from './portals/business/BusinessLayout';
 import ExternalLayout from './portals/external/ExternalLayout';
 import { ToastProvider } from './components/UI/Toast';
+import ForbiddenPage from './features/error/ForbiddenPage';
 
 // Temporary placeholder until you build the real pages
 const Placeholder = ({ title }: { title: string }) => (
@@ -16,12 +18,7 @@ const Placeholder = ({ title }: { title: string }) => (
   </div>
 );
 
-const ForbiddenPage = () => (
-  <div className="text-center py-20">
-    <h2 className="text-2xl font-bold">403 — Access Denied</h2>
-    <p className="text-gray-500 mt-2">You don't have permission to view this page.</p>
-  </div>
-);
+<Route path="/403" element={<ForbiddenPage />} />
 
 export default function App() {
   return (
@@ -32,6 +29,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/portal/login" element={<PortalLoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/403" element={<ForbiddenPage />} />
 
           {/* Business Member Portal (all business roles share /owner/* base) */}

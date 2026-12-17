@@ -1,7 +1,7 @@
-// frontend/src/portals/external/ExternalLayout.tsx
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../../store/authStore';
-import type { PrincipalType } from '../../store/authStore';
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../store/authStore";
+import type { PrincipalType } from "../../store/authStore";
+import Button from "../../components/UI/Button";
 
 interface MenuItem {
   label: string;
@@ -10,15 +10,27 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { label: 'Dashboard', path: '/supplier/dashboard', portal: 'SUPPLIER_PORTAL' },
-  { label: 'Purchase Orders', path: '/supplier/purchase-orders', portal: 'SUPPLIER_PORTAL' },
-  { label: 'Invoices', path: '/supplier/invoices', portal: 'SUPPLIER_PORTAL' },
-  { label: 'Profile', path: '/supplier/profile', portal: 'SUPPLIER_PORTAL' },
+  {
+    label: "Dashboard",
+    path: "/supplier/dashboard",
+    portal: "SUPPLIER_PORTAL",
+  },
+  {
+    label: "Purchase Orders",
+    path: "/supplier/purchase-orders",
+    portal: "SUPPLIER_PORTAL",
+  },
+  { label: "Invoices", path: "/supplier/invoices", portal: "SUPPLIER_PORTAL" },
+  { label: "Profile", path: "/supplier/profile", portal: "SUPPLIER_PORTAL" },
 
-  { label: 'Dashboard', path: '/customer/dashboard', portal: 'CUSTOMER_PORTAL' },
-  { label: 'My Orders', path: '/customer/orders', portal: 'CUSTOMER_PORTAL' },
-  { label: 'Loyalty', path: '/customer/loyalty', portal: 'CUSTOMER_PORTAL' },
-  { label: 'Profile', path: '/customer/profile', portal: 'CUSTOMER_PORTAL' },
+  {
+    label: "Dashboard",
+    path: "/customer/dashboard",
+    portal: "CUSTOMER_PORTAL",
+  },
+  { label: "My Orders", path: "/customer/orders", portal: "CUSTOMER_PORTAL" },
+  { label: "Loyalty", path: "/customer/loyalty", portal: "CUSTOMER_PORTAL" },
+  { label: "Profile", path: "/customer/profile", portal: "CUSTOMER_PORTAL" },
 ];
 
 export default function ExternalLayout() {
@@ -27,7 +39,7 @@ export default function ExternalLayout() {
 
   const handleLogout = () => {
     logout();
-    navigate('/portal/login', { replace: true });
+    navigate("/portal/login", { replace: true });
   };
 
   const visible = menuItems.filter((item) => item.portal === principalType);
@@ -39,12 +51,13 @@ export default function ExternalLayout() {
           <h1 className="text-xl font-bold">StockPilot Portal</h1>
           <div className="flex items-center gap-4">
             <span className="text-sm">{principalType}</span>
-            <button
+            <Button
+              variant="primary"
               onClick={handleLogout}
-              className="px-3 py-1 bg-orange text-white rounded text-sm"
+              className="mt-6 w-full"
             >
               Logout
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -55,7 +68,7 @@ export default function ExternalLayout() {
               to={item.path}
               className={({ isActive }) =>
                 `px-3 py-1 rounded text-sm ${
-                  isActive ? 'bg-orange text-white' : 'hover:bg-brown'
+                  isActive ? "bg-orange text-white" : "hover:bg-brown"
                 }`
               }
             >

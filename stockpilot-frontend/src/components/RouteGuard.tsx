@@ -1,4 +1,4 @@
-// frontend/src/components/RouteGuard.tsx
+
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 import type { Role, PrincipalType } from "../store/authStore";

@@ -1,4 +1,4 @@
-// frontend/src/services/api.ts
+
 import axios from 'axios';
 import type { AxiosError, InternalAxiosRequestConfig, AxiosResponse } from 'axios';
 import { useAuthStore } from '../store/authStore';

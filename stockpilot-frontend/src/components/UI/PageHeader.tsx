@@ -1,4 +1,4 @@
-// frontend/src/components/ui/PageHeader.tsx
+
 import React from "react";
 
 export interface PageHeaderProps {

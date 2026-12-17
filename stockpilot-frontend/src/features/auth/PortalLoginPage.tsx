@@ -1,4 +1,4 @@
-// frontend/src/features/auth/PortalLoginPage.tsx
+
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -6,6 +6,10 @@ import { api } from '../../services/api';
 import { useAuthStore } from '../../store/authStore';
 import Button from '../../components/UI/Button';
 import Input from '../../components/UI/Input';
+import Card from '../../components/UI/Card';
+import PageHeader from '../../components/UI/PageHeader';
+// import Badge from '../../components/UI/Badge';
+import Alert from '../../components/UI/Alert';
 
 export default function PortalLoginPage() {
   const [portal, setPortal] = useState<'supplier' | 'customer'>('supplier');
@@ -31,11 +35,10 @@ export default function PortalLoginPage() {
         refreshToken: data.refreshToken ?? null,
         userId: data.userId,
         businessId: data.businessId,
-        role: null,           // portal users don't have business roles
+        role: null,
         principalType: data.principalType,
       });
 
-      // Portal landing routes
       if (portal === 'supplier') navigate('/supplier/dashboard', { replace: true });
       else navigate('/customer/dashboard', { replace: true });
     } catch (err: unknown) {
@@ -56,68 +59,78 @@ export default function PortalLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-(--color-bg)">
-      <form
-        onSubmit={onSubmit}
-        className="bg-(--color-surface) p-8 rounded-xl shadow-lg w-full max-w-md"
-      >
-        <h1 className="text-2xl font-bold mb-6 text-center">Portal Login</h1>
+    <div className="min-h-screen flex items-center justify-center bg-(--color-bg) p-4">
+      <div className="w-full max-w-md">
+        <Card padding="lg">
+          <PageHeader
+            title="Portal Sign In"
+            subtitle="For suppliers and customers"
+            className="!mb-6 !pb-0 !border-0"
+          />
 
-        <div className="flex gap-2 mb-4">
-          <Button
-            type="button"
-            variant={portal === 'supplier' ? 'primary' : 'ghost'}
-            onClick={() => setPortal('supplier')}
-            className="flex-1"
-          >
-            Supplier
-          </Button>
-          <Button
-            type="button"
-            variant={portal === 'customer' ? 'primary' : 'ghost'}
-            onClick={() => setPortal('customer')}
-            className="flex-1"
-          >
-            Customer
-          </Button>
-        </div>
-
-        {error && (
-          <div
-            role="alert"
-            className="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm"
-          >
-            {error}
+          {/* Portal selector */}
+          <div className="flex gap-2 mb-4" role="tablist" aria-label="Portal type">
+            <Button
+              type="button"
+              variant={portal === 'supplier' ? 'primary' : 'ghost'}
+              onClick={() => setPortal('supplier')}
+              className="flex-1"
+              role="tab"
+              aria-selected={portal === 'supplier'}
+            >
+              Supplier
+            </Button>
+            <Button
+              type="button"
+              variant={portal === 'customer' ? 'primary' : 'ghost'}
+              onClick={() => setPortal('customer')}
+              className="flex-1"
+              role="tab"
+              aria-selected={portal === 'customer'}
+            >
+              Customer
+            </Button>
           </div>
-        )}
 
-        <Input
-          label="Email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <Input
-          label="Password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+          {error && <Alert variant="error">{error}</Alert>}
 
-        <Button type="submit" loading={loading} className="w-full">
-          Sign In
-        </Button>
+          <form onSubmit={onSubmit} className="space-y-1" noValidate>
+            <Input
+              label="Email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <Input
+              label="Password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
 
-        <div className="text-center mt-4 text-sm">
-          <Link to="/login" className="text-orange hover:underline">
-            ← Business login
-          </Link>
-        </div>
-      </form>
+            <Button type="submit" loading={loading} className="w-full mt-2">
+              Sign In
+            </Button>
+          </form>
+
+          <div className="text-center mt-6 text-sm space-y-2">
+            <div>
+              <Link to="/forgot-password" className="text-orange hover:underline">
+                Forgot password?
+              </Link>
+            </div>
+            <div className="pt-2 border-t border-gray-200">
+              <Link to="/login" className="text-orange hover:underline">
+                ← Business login
+              </Link>
+            </div>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-// frontend/src/features/auth/RegisterPage.tsx
+
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -7,6 +7,9 @@ import { useAuthStore } from '../../store/authStore';
 import Button from '../../components/UI/Button';
 import Input from '../../components/UI/Input';
 import Select from '../../components/UI/Select';
+import Card from '../../components/UI/Card';
+import PageHeader from '../../components/UI/PageHeader';
+import Alert from '../../components/UI/Alert';
 
 const BUSINESS_TYPES = [
   { value: 'GROCERY', label: 'Grocery / Kirana' },
@@ -55,7 +58,7 @@ export default function RegisterPage() {
         if (err.response?.status === 409) {
           setError('An account with this email already exists.');
         } else if (!err.response) {
-          setError('Cannot reach server.');
+          setError('Cannot reach server. Check your connection.');
         } else {
           setError(err.response.data?.message || 'Registration failed.');
         }
@@ -68,75 +71,74 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-(--color-bg)">
-      <form
-        onSubmit={onSubmit}
-        className="bg-(--color-surface) p-8 rounded-xl shadow-lg w-full max-w-md"
-      >
-        <h1 className="text-2xl font-bold mb-6">Create Business Account</h1>
+    <div className="min-h-screen flex items-center justify-center bg-(--color-bg) p-4">
+      <div className="w-full max-w-md">
+        <Card padding="lg">
+          <PageHeader
+            title="Create your business"
+            subtitle="Start managing inventory in minutes"
+            className="!mb-6 !pb-0 !border-0"
+          />
 
-        {error && (
-          <div
-            role="alert"
-            className="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm"
-          >
-            {error}
+          {error && <Alert variant="error">{error}</Alert>}
+
+          <form onSubmit={onSubmit} className="space-y-1" noValidate>
+            <Input
+              label="Your Name"
+              name="name"
+              autoComplete="name"
+              value={form.name}
+              onChange={onChange}
+              required
+            />
+            <Input
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={form.email}
+              onChange={onChange}
+              required
+            />
+            <Input
+              label="Password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              minLength={8}
+              hint="At least 8 characters"
+              value={form.password}
+              onChange={onChange}
+              required
+            />
+            <Input
+              label="Business Name"
+              name="businessName"
+              value={form.businessName}
+              onChange={onChange}
+              required
+            />
+            <Select
+              label="Business Type"
+              name="businessType"
+              value={form.businessType}
+              onChange={onChange}
+              options={BUSINESS_TYPES}
+              required
+            />
+
+            <Button type="submit" loading={loading} className="w-full mt-2">
+              Create Account
+            </Button>
+          </form>
+
+          <div className="text-center mt-6 text-sm">
+            <Link to="/login" className="text-orange hover:underline">
+              Already have an account? Sign in
+            </Link>
           </div>
-        )}
-
-        <Input
-          label="Your Name"
-          name="name"
-          autoComplete="name"
-          value={form.name}
-          onChange={onChange}
-          required
-        />
-        <Input
-          label="Email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          value={form.email}
-          onChange={onChange}
-          required
-        />
-        <Input
-          label="Password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          minLength={8}
-          value={form.password}
-          onChange={onChange}
-          required
-        />
-        <Input
-          label="Business Name"
-          name="businessName"
-          value={form.businessName}
-          onChange={onChange}
-          required
-        />
-        <Select
-          label="Business Type"
-          name="businessType"
-          value={form.businessType}
-          onChange={onChange}
-          options={BUSINESS_TYPES}
-          required
-        />
-
-        <Button type="submit" loading={loading} className="w-full">
-          Create Account
-        </Button>
-
-        <div className="text-center mt-4 text-sm">
-          <Link to="/login" className="text-orange hover:underline">
-            Already have an account? Sign in
-          </Link>
-        </div>
-      </form>
+        </Card>
+      </div>
     </div>
   );
 }

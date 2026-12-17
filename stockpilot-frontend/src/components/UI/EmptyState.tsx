@@ -1,4 +1,3 @@
-// frontend/src/components/ui/EmptyState.tsx
 import React from "react";
 
 export interface EmptyStateProps {

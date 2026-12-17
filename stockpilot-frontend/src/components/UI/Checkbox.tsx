@@ -1,4 +1,3 @@
-// frontend/src/components/ui/Checkbox.tsx
 import React, { forwardRef, useId } from "react";
 
 export interface CheckboxProps extends Omit<

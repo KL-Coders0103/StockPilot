@@ -1,0 +1,18 @@
+
+:root {
+  --color-bg: #FAF5F0;
+  --color-surface: #FFFFFF;
+  --color-text: #2A0E00;
+  --color-text-muted: #6b7280;
+  --color-primary: #FF6A00;
+  --color-primary-hover: #A63A00;
+  --color-border: #e5e7eb;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+}

@@ -1,4 +1,4 @@
-// frontend/src/components/ui/SkeletonLoader.tsx
+
 import React from "react";
 
 export interface SkeletonLoaderProps {
