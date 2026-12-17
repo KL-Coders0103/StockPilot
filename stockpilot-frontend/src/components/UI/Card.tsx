@@ -1,4 +1,3 @@
-// frontend/src/components/ui/Card.tsx
 import React from "react";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {

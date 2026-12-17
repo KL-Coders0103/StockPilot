@@ -1,4 +1,4 @@
-// frontend/src/features/auth/LoginPage.tsx
+
 import { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import axios from 'axios';
@@ -6,6 +6,9 @@ import { api } from '../../services/api';
 import { useAuthStore, defaultLandingFor } from '../../store/authStore';
 import Button from '../../components/UI/Button';
 import Input from '../../components/UI/Input';
+import Card from '../../components/UI/Card';
+import PageHeader from '../../components/UI/PageHeader';
+import Alert from '../../components/UI/Alert';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -55,63 +58,59 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-(--color-bg)">
-      <form
-        onSubmit={onSubmit}
-        className="bg-(--color-surface) p-8 rounded-xl shadow-lg w-full max-w-md"
-      >
-        <h1 className="text-2xl font-bold text-(--color-text) mb-6">
-          StockPilot Login
-        </h1>
+    <div className="min-h-screen flex items-center justify-center bg-(--color-bg) p-4">
+      <div className="w-full max-w-md">
+        <Card padding="lg">
+          <PageHeader
+            title="Welcome back"
+            subtitle="Sign in to your StockPilot workspace"
+            className="!mb-6 !pb-0 !border-0"
+          />
 
-        {error && (
-          <div
-            role="alert"
-            className="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm"
-          >
-            {error}
-          </div>
-        )}
+          {error && <Alert variant="error">{error}</Alert>}
 
-        <Input
-          label="Email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <Input
-          label="Password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+          <form onSubmit={onSubmit} className="space-y-1" noValidate>
+            <Input
+              label="Email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <Input
+              label="Password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
 
-        <Button type="submit" loading={loading} className="w-full">
-          Sign In
-        </Button>
+            <Button type="submit" loading={loading} className="w-full mt-2">
+              Sign In
+            </Button>
+          </form>
 
-        <div className="text-center mt-4 text-sm space-y-2">
-          <div>
-            <Link to="/forgot-password" className="text-orange hover:underline">
-              Forgot password?
-            </Link>
+          <div className="text-center mt-6 text-sm space-y-2">
+            <div>
+              <Link to="/forgot-password" className="text-orange hover:underline">
+                Forgot password?
+              </Link>
+            </div>
+            <div>
+              <Link to="/register" className="text-orange hover:underline">
+                Create account
+              </Link>
+            </div>
+            <div className="pt-2 border-t border-gray-200">
+              <Link to="/portal/login" className="text-orange hover:underline">
+                Supplier / Customer Portal →
+              </Link>
+            </div>
           </div>
-          <div>
-            <Link to="/register" className="text-orange hover:underline">
-              Create account
-            </Link>
-          </div>
-          <div>
-            <Link to="/portal/login" className="text-orange hover:underline">
-              Supplier/Customer Portal
-            </Link>
-          </div>
-        </div>
-      </form>
+        </Card>
+      </div>
     </div>
   );
 }

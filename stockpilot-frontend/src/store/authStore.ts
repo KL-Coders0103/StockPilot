@@ -1,4 +1,4 @@
-// frontend/src/store/authStore.ts
+
 import { create } from 'zustand';
 
 export type Role = 'SUPER_ADMIN' | 'OWNER' | 'MANAGER' | 'INVENTORY_STAFF' | 'CASHIER';

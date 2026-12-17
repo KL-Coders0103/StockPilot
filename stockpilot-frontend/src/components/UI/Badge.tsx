@@ -1,4 +1,3 @@
-// frontend/src/components/ui/Badge.tsx
 import React from 'react';
 
 export type BadgeVariant =

@@ -1,4 +1,4 @@
-// frontend/src/components/ui/TextArea.tsx
+
 import React, { forwardRef, useId } from 'react';
 
 export interface TextAreaProps
