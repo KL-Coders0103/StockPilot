@@ -8,7 +8,7 @@ import RouteGuard from './components/RouteGuard';
 import BusinessLayout from './portals/business/BusinessLayout';
 import ExternalLayout from './portals/external/ExternalLayout';
 import { ToastProvider } from './components/UI/Toast';
-import ForbiddenPage from './features/errors/ForbiddenPage';
+import ForbiddenPage from './features/error/ForbiddenPage';
 
 // Temporary placeholder until you build the real pages
 const Placeholder = ({ title }: { title: string }) => (
