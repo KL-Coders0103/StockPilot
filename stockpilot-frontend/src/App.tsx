@@ -1,14 +1,19 @@
-
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import LoginPage from './features/auth/LoginPage';
-import RegisterPage from './features/auth/RegisterPage';
-import PortalLoginPage from './features/auth/PortalLoginPage';
-import ForgotPasswordPage from './features/auth/ForgotPasswordPage';
-import RouteGuard from './components/RouteGuard';
-import BusinessLayout from './portals/business/BusinessLayout';
-import ExternalLayout from './portals/external/ExternalLayout';
-import { ToastProvider } from './components/UI/Toast';
-import ForbiddenPage from './features/error/ForbiddenPage';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import LoginPage from "./features/auth/LoginPage";
+import RegisterPage from "./features/auth/RegisterPage";
+import PortalLoginPage from "./features/auth/PortalLoginPage";
+import ForgotPasswordPage from "./features/auth/ForgotPasswordPage";
+import RouteGuard from "./components/RouteGuard";
+import BusinessLayout from "./portals/business/BusinessLayout";
+import ExternalLayout from "./portals/external/ExternalLayout";
+import { ToastProvider } from "./components/UI/Toast";
+import ForbiddenPage from "./features/error/ForbiddenPage";
+import ProductListPage from "./features/products/ProductDetailPage";
+import ProductDetailPage from "./features/products/ProductDetailPage";
+import CategoryListPage from "./features/categories/CategoryListPage";
+import UnitListPage from "./features/units/UnitListPage";
+import StockMovementListPage from "./features/inventory/StockMovementListPage";
+import StockCountPage from "./features/inventory/StockCountPage";
 
 // Temporary placeholder until you build the real pages
 const Placeholder = ({ title }: { title: string }) => (
@@ -18,7 +23,7 @@ const Placeholder = ({ title }: { title: string }) => (
   </div>
 );
 
-<Route path="/403" element={<ForbiddenPage />} />
+<Route path="/403" element={<ForbiddenPage />} />;
 
 export default function App() {
   return (
@@ -38,20 +43,45 @@ export default function App() {
             element={
               <RouteGuard
                 allowedPortal="BUSINESS_MEMBER"
-                allowedRoles={['OWNER', 'MANAGER', 'INVENTORY_STAFF', 'CASHIER']}
+                allowedRoles={[
+                  "OWNER",
+                  "MANAGER",
+                  "INVENTORY_STAFF",
+                  "CASHIER",
+                ]}
               >
                 <BusinessLayout />
               </RouteGuard>
             }
           >
             <Route index element={<Navigate to="dashboard" replace />} />
-            <Route path="dashboard" element={<Placeholder title="Dashboard" />} />
-            <Route path="products" element={<Placeholder title="Products" />} />
-            <Route path="inventory" element={<Placeholder title="Inventory" />} />
-            <Route path="purchases" element={<Placeholder title="Purchases" />} />
+            <Route
+              path="dashboard"
+              element={<Placeholder title="Dashboard" />}
+            />
+            <Route path="products" element={<ProductListPage />} />
+            <Route path="products/:id" element={<ProductDetailPage />} />
+            <Route path="categories" element={<CategoryListPage />} />
+            <Route path="units" element={<UnitListPage />} />
+            <Route path="inventory" element={<StockMovementListPage />} />
+            <Route
+              path="inventory/movements"
+              element={<StockMovementListPage />}
+            />
+            <Route path="inventory/counts" element={<StockCountPage />} />
+            <Route
+              path="purchases"
+              element={<Placeholder title="Purchases" />}
+            />
             <Route path="sales" element={<Placeholder title="Sales" />} />
-            <Route path="suppliers" element={<Placeholder title="Suppliers" />} />
-            <Route path="customers" element={<Placeholder title="Customers" />} />
+            <Route
+              path="suppliers"
+              element={<Placeholder title="Suppliers" />}
+            />
+            <Route
+              path="customers"
+              element={<Placeholder title="Customers" />}
+            />
             <Route path="reports" element={<Placeholder title="Reports" />} />
             <Route path="settings" element={<Placeholder title="Settings" />} />
           </Route>
@@ -62,7 +92,7 @@ export default function App() {
             element={
               <RouteGuard
                 allowedPortal="BUSINESS_MEMBER"
-                allowedRoles={['OWNER', 'MANAGER', 'CASHIER']}
+                allowedRoles={["OWNER", "MANAGER", "CASHIER"]}
               >
                 <BusinessLayout />
               </RouteGuard>
@@ -70,7 +100,10 @@ export default function App() {
           >
             <Route index element={<Navigate to="new-sale" replace />} />
             <Route path="new-sale" element={<Placeholder title="New Sale" />} />
-            <Route path="sales" element={<Placeholder title="Sales History" />} />
+            <Route
+              path="sales"
+              element={<Placeholder title="Sales History" />}
+            />
             <Route path="returns" element={<Placeholder title="Returns" />} />
           </Route>
 
@@ -84,8 +117,14 @@ export default function App() {
             }
           >
             <Route index element={<Navigate to="dashboard" replace />} />
-            <Route path="dashboard" element={<Placeholder title="Supplier Dashboard" />} />
-            <Route path="purchase-orders" element={<Placeholder title="Purchase Orders" />} />
+            <Route
+              path="dashboard"
+              element={<Placeholder title="Supplier Dashboard" />}
+            />
+            <Route
+              path="purchase-orders"
+              element={<Placeholder title="Purchase Orders" />}
+            />
             <Route path="invoices" element={<Placeholder title="Invoices" />} />
             <Route path="profile" element={<Placeholder title="Profile" />} />
           </Route>
@@ -100,15 +139,21 @@ export default function App() {
             }
           >
             <Route index element={<Navigate to="dashboard" replace />} />
-            <Route path="dashboard" element={<Placeholder title="Customer Dashboard" />} />
+            <Route
+              path="dashboard"
+              element={<Placeholder title="Customer Dashboard" />}
+            />
             <Route path="orders" element={<Placeholder title="My Orders" />} />
-            <Route path="loyalty" element={<Placeholder title="Loyalty Points" />} />
+            <Route
+              path="loyalty"
+              element={<Placeholder title="Loyalty Points" />}
+            />
             <Route path="profile" element={<Placeholder title="Profile" />} />
           </Route>
 
           {/* Fallbacks */}
           <Route path="/" element={<Navigate to="/login" replace />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<Navigate to="/403" replace />} />
         </Routes>
       </BrowserRouter>
     </ToastProvider>

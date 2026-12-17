@@ -125,6 +125,48 @@
 }
 .sp-textarea--error { border-color: #dc2626; }
 
+/*Password toggle button*/
+.sp-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.sp-input__icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+}
+
+.sp-input__icon--left {
+  left: 0.75rem;
+}
+
+.sp-input__icon--right {
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sp-input__icon--right:hover {
+  color: #374151;
+}
+
+.sp-input--with-left-icon {
+  padding-left: 2.25rem;
+}
+
+.sp-input--with-right-icon {
+  padding-right: 2.25rem;
+}
+
 /* ===== CHECKBOX ===== */
 .sp-checkbox { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.75rem; }
 .sp-checkbox__label { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
