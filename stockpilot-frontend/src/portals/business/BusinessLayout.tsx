@@ -33,6 +33,17 @@ const menuItems: { label: string; path: string; roles: Role[] }[] = [
   { label: "Customers", path: "/owner/customers", roles: ["OWNER", "MANAGER"] },
   { label: "Reports", path: "/owner/reports", roles: ["OWNER", "MANAGER"] },
   { label: "Settings", path: "/owner/settings", roles: ["OWNER"] },
+  {
+    label: "Categories",
+    path: "/owner/categories",
+    roles: ["OWNER", "MANAGER", "INVENTORY_STAFF"],
+  },
+  { label: "Units", path: "/owner/units", roles: ["OWNER", "MANAGER"] },
+  {
+    label: "Stock Counts",
+    path: "/owner/inventory/counts",
+    roles: ["OWNER", "MANAGER", "INVENTORY_STAFF"],
+  },
 ];
 
 export default function BusinessLayout() {
