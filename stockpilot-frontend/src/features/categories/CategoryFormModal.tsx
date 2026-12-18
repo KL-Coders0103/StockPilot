@@ -32,7 +32,7 @@ export default function CategoryFormModal({
     try {
       if (category)
         await api.put(`/categories/${category.id}`, { name, description });
-      else await api.patch("/categories", { name, description });
+      else await api.post("/categories", { name, description });
       toast.success("Category saved");
       onSaved();
       onClose();

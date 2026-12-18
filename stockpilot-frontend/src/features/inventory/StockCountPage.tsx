@@ -9,9 +9,10 @@ import { api } from '../../services/api';
 import { useToast } from '../../components/UI/ToastContext';
 import { getErrorMessage } from '../../utils/errorHelper';
 import type { StockCount } from './types';
+import EmptyState from '../../components/UI/EmptyState';
 
 export default function StockCountPage() {
-  const { counts, loading, refetch } = useStockCounts();
+  const { counts, loading, error, refetch } = useStockCounts();
   const toast = useToast();
   const [reconcilingId, setReconcilingId] = useState<string | null>(null);
 
@@ -41,8 +42,8 @@ export default function StockCountPage() {
             c.status === 'RECONCILED'
               ? 'success'
               : c.status === 'SUBMITTED'
-              ? 'warning'
-              : 'neutral'
+                ? 'warning'
+                : 'neutral'
           }
         >
           {c.status}
@@ -63,21 +64,25 @@ export default function StockCountPage() {
         ) : null,
     },
   ];
+  if (!loading && error) {
 
-  return (
-    <div className="sp-page">
-      <PageHeader
-        title="Stock Counts"
-        subtitle="Count physical stock, review discrepancies, reconcile (US-INV-04)"
-      />
-      <DataTable
-        columns={columns}
-        data={counts}
-        rowKey={(c) => c.id}
-        loading={loading}
-        emptyTitle="No stock counts"
-        emptyDescription="Create a stock count to reconcile physical vs system stock."
-      />
-    </div>
-  );
+    return (
+      <div className="sp-page">
+        <PageHeader title="Stock Counts" subtitle="US-INV-04" />
+        <EmptyState
+          title="Could not load stock counts"
+          description={error}
+          action={<Button onClick={refetch}>Retry</Button>}
+        />
+      </div>
+    );
+  }
+  <DataTable
+    columns={columns}
+    data={counts}
+    rowKey={(c) => c.id}
+    loading={loading}
+    emptyTitle="No stock counts"
+    emptyDescription="Create a stock count to reconcile physical vs system stock."
+  />
 }

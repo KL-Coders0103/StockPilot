@@ -1,23 +1,28 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api } from '../../services/api';
+// frontend/src/features/units/useUnits.ts
+import { useCallback, useEffect, useState } from "react";
+import { api } from "../../services/api";
+import { getErrorMessage } from "../../utils/errorHelper";
 
 export interface Unit {
   id: string;
   name: string;
-  code: string;
-  allowDecimal: boolean;
+  abbreviation: string; // not "code"
+  status: "ACTIVE" | "INACTIVE";
 }
-
 export function useUnits() {
   const [units, setUnits] = useState<Unit[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const fetchUnits = useCallback(async () => {
-    setLoading(true);
     try {
-      const res = await api.get('/units');
-      // Handles ApiResponse envelope: res.data.data
-      setUnits(res.data?.data ?? res.data ?? []);
+      const res = await api.get("/units");
+      const data = res.data?.data ?? res.data ?? [];
+      setUnits(Array.isArray(data) ? data : []);
+      setError(null);
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, "Could not load units"));
+      setUnits([]);
     } finally {
       setLoading(false);
     }
@@ -26,14 +31,26 @@ export function useUnits() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const res = await api.get('/units');
-      if (!cancelled) {
-        setUnits(res.data?.data ?? res.data ?? []);
-        setLoading(false);
+      try {
+        const res = await api.get("/units");
+        if (!cancelled) {
+          const data = res.data?.data ?? res.data ?? [];
+          setUnits(Array.isArray(data) ? data : []);
+          setError(null);
+        }
+      } catch (err: unknown) {
+        if (!cancelled) {
+          setError(getErrorMessage(err, "Could not load units"));
+          setUnits([]);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  return { units, loading, refetch: fetchUnits };
+  return { units, loading, error, refetch: fetchUnits };
 }

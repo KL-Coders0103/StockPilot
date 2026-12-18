@@ -2,15 +2,16 @@ export interface Product {
   id: string;
   name: string;
   sku: string;
-  barcode?: string;
-  hsnCode?: string;
-  categoryId: string;
-  categoryName?: string;
-  unitId: string;
-  unitName?: string;
+  barcode?: string | null;
+  hsnCode?: string | null;
+  categoryId?: string | null;
+  categoryName?: string | null;
+  unitId?: string | null;
+  unitName?: string | null;
+  purchasePrice: number;
   sellingPrice: number;
-  purchasePrice?: number;
-  taxRate?: number;
-  isArchived: boolean;
+  currencyCode?: string;
+  reorderLevel?: number;
   onHandQty?: number;
+  status: 'ACTIVE' | 'ARCHIVED';
 }
