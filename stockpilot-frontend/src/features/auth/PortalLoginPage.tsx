@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -8,11 +7,9 @@ import Button from '../../components/UI/Button';
 import Input from '../../components/UI/Input';
 import Card from '../../components/UI/Card';
 import PageHeader from '../../components/UI/PageHeader';
-// import Badge from '../../components/UI/Badge';
 import Alert from '../../components/UI/Alert';
 
 export default function PortalLoginPage() {
-  const [portal, setPortal] = useState<'supplier' | 'customer'>('supplier');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -25,11 +22,7 @@ export default function PortalLoginPage() {
     setError('');
     setLoading(true);
     try {
-      const path =
-        portal === 'supplier'
-          ? '/supplier-portal/auth/login'
-          : '/customer-portal/auth/login';
-      const { data } = await api.post(path, { email, password });
+      const { data } = await api.post('/supplier-portal/auth/login', { email, password });
       setAuth({
         accessToken: data.accessToken,
         refreshToken: data.refreshToken ?? null,
@@ -38,9 +31,7 @@ export default function PortalLoginPage() {
         role: null,
         principalType: data.principalType,
       });
-
-      if (portal === 'supplier') navigate('/supplier/dashboard', { replace: true });
-      else navigate('/customer/dashboard', { replace: true });
+      navigate('/supplier/dashboard', { replace: true });
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         if (err.response?.status === 401) {
@@ -63,34 +54,10 @@ export default function PortalLoginPage() {
       <div className="w-full max-w-md">
         <Card padding="lg">
           <PageHeader
-            title="Portal Sign In"
-            subtitle="For suppliers and customers"
-            className="!mb-6 !pb-0 !border-0"
+            title="Supplier Portal Sign In"
+            subtitle="For suppliers only"
+            className="mb-6! pb-0! border-0!"
           />
-
-          {/* Portal selector */}
-          <div className="flex gap-2 mb-4" role="tablist" aria-label="Portal type">
-            <Button
-              type="button"
-              variant={portal === 'supplier' ? 'primary' : 'ghost'}
-              onClick={() => setPortal('supplier')}
-              className="flex-1"
-              role="tab"
-              aria-selected={portal === 'supplier'}
-            >
-              Supplier
-            </Button>
-            <Button
-              type="button"
-              variant={portal === 'customer' ? 'primary' : 'ghost'}
-              onClick={() => setPortal('customer')}
-              className="flex-1"
-              role="tab"
-              aria-selected={portal === 'customer'}
-            >
-              Customer
-            </Button>
-          </div>
 
           {error && <Alert variant="error">{error}</Alert>}
 

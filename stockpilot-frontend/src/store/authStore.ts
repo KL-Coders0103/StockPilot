@@ -1,8 +1,7 @@
-
 import { create } from 'zustand';
 
-export type Role = 'SUPER_ADMIN' | 'OWNER' | 'MANAGER' | 'INVENTORY_STAFF' | 'CASHIER';
-export type PrincipalType = 'BUSINESS_MEMBER' | 'SUPPLIER_PORTAL' | 'CUSTOMER_PORTAL';
+export type Role = 'OWNER' | 'MANAGER' | 'INVENTORY_STAFF' | 'CASHIER';
+export type PrincipalType = 'BUSINESS_MEMBER' | 'SUPPLIER_PORTAL';
 
 interface AuthState {
   accessToken: string | null;
@@ -26,7 +25,6 @@ export const useAuthStore = create<AuthState>()((set) => ({
   hydrated: true,
 
   setAuth: (data) => {
-    // Overwrite all fields so stale data from previous login never persists
     const next = {
       accessToken: data.accessToken ?? null,
       refreshToken: data.refreshToken ?? null,
@@ -69,10 +67,7 @@ export function defaultLandingFor(
   role: Role | null
 ): string {
   if (principalType === 'SUPPLIER_PORTAL') return '/supplier/dashboard';
-  if (principalType === 'CUSTOMER_PORTAL') return '/customer/dashboard';
   switch (role) {
-    case 'SUPER_ADMIN':
-      return '/platform-admin/dashboard';
     case 'OWNER':
       return '/owner/dashboard';
     case 'MANAGER':

@@ -10,27 +10,10 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  {
-    label: "Dashboard",
-    path: "/supplier/dashboard",
-    portal: "SUPPLIER_PORTAL",
-  },
-  {
-    label: "Purchase Orders",
-    path: "/supplier/purchase-orders",
-    portal: "SUPPLIER_PORTAL",
-  },
+  { label: "Dashboard", path: "/supplier/dashboard", portal: "SUPPLIER_PORTAL" },
+  { label: "Purchase Orders", path: "/supplier/purchase-orders", portal: "SUPPLIER_PORTAL" },
   { label: "Invoices", path: "/supplier/invoices", portal: "SUPPLIER_PORTAL" },
   { label: "Profile", path: "/supplier/profile", portal: "SUPPLIER_PORTAL" },
-
-  {
-    label: "Dashboard",
-    path: "/customer/dashboard",
-    portal: "CUSTOMER_PORTAL",
-  },
-  { label: "My Orders", path: "/customer/orders", portal: "CUSTOMER_PORTAL" },
-  { label: "Loyalty", path: "/customer/loyalty", portal: "CUSTOMER_PORTAL" },
-  { label: "Profile", path: "/customer/profile", portal: "CUSTOMER_PORTAL" },
 ];
 
 export default function ExternalLayout() {
@@ -48,14 +31,10 @@ export default function ExternalLayout() {
     <div className="min-h-screen bg-(--color-bg)">
       <header className="bg-espresso text-cream">
         <div className="p-4 flex justify-between items-center">
-          <h1 className="text-xl font-bold">StockPilot Portal</h1>
+          <h1 className="text-xl font-bold">StockPilot Supplier Portal</h1>
           <div className="flex items-center gap-4">
             <span className="text-sm">{principalType}</span>
-            <Button
-              variant="primary"
-              onClick={handleLogout}
-              className="mt-6 w-full"
-            >
+            <Button variant="primary" onClick={handleLogout}>
               Logout
             </Button>
           </div>

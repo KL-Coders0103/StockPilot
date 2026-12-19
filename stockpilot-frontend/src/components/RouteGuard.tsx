@@ -1,4 +1,3 @@
-
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 import type { Role, PrincipalType } from "../store/authStore";
@@ -21,9 +20,7 @@ export default function RouteGuard({
 
   // Not logged in → send to correct login page
   if (!accessToken || !principalType) {
-    const isPortal =
-      allowedPortal === "SUPPLIER_PORTAL" ||
-      allowedPortal === "CUSTOMER_PORTAL";
+    const isPortal = allowedPortal === "SUPPLIER_PORTAL";
     return (
       <Navigate
         to={isPortal ? "/portal/login" : "/login"}

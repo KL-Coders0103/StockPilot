@@ -7,7 +7,7 @@ import type {
 import { useAuthStore } from "../store/authStore";
 
 export const api = axios.create({
-  baseURL: "/api/v1",
+  baseURL: import.meta.env.VITE_API_BASE_URL,
 });
 
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
@@ -25,10 +25,7 @@ api.interceptors.response.use(
       const { principalType, logout } = useAuthStore.getState();
       logout();
 
-      // Portal users go to portal login; business users go to business login
-      const isPortal =
-        principalType === "SUPPLIER_PORTAL" ||
-        principalType === "CUSTOMER_PORTAL";
+      const isPortal = principalType === "SUPPLIER_PORTAL";
       window.location.href = isPortal ? "/portal/login" : "/login";
     }
     return Promise.reject(err);

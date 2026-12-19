@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import axios from 'axios';
@@ -34,11 +33,17 @@ export default function LoginPage() {
         principalType: data.principalType,
       });
 
-      // If RouteGuard redirected here from a protected page, go back there
+      // Use from only if it's a valid business path (not /403, /login, etc.)
       const from = (location.state as { from?: string } | null)?.from;
-      navigate(from ?? defaultLandingFor(data.principalType, data.role), {
-        replace: true,
-      });
+      const isValidFrom =
+        from &&
+        from.startsWith('/') &&
+        from !== '/403' &&
+        from !== '/login' &&
+        from !== '/portal/login';
+
+      const landing = defaultLandingFor(data.principalType, data.role);
+      navigate(isValidFrom ? from : landing, { replace: true });
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         // US-AUTH-02: never reveal whether the email exists
@@ -64,7 +69,7 @@ export default function LoginPage() {
           <PageHeader
             title="Welcome back"
             subtitle="Sign in to your StockPilot workspace"
-            className="!mb-6 !pb-0 !border-0"
+            className="mb-6! pb-0! border-0!"
           />
 
           {error && <Alert variant="error">{error}</Alert>}

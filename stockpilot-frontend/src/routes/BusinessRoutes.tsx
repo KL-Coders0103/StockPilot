@@ -31,20 +31,74 @@ const businessChildren = [
   { path: "categories", element: <CategoryListPage /> },
   { path: "units", element: <UnitListPage /> },
 
+  // Customers
+  { path: "customers", element: <PagePlaceholder title="Customers" /> },
+  { path: "customers/:id", element: <PagePlaceholder title="Customer Form" /> },
+  { path: "customers/:id/sales", element: <PagePlaceholder title="Customer Purchase History" /> },
+
   // Inventory
   { path: "inventory", element: <StockMovementListPage /> },
   { path: "inventory/movements", element: <StockMovementListPage /> },
   { path: "inventory/counts", element: <StockCountPage /> },
+  { path: "inventory/stock-in", element: <PagePlaceholder title="Stock In" /> },
+  { path: "inventory/stock-out", element: <PagePlaceholder title="Stock Out" /> },
+  { path: "inventory/adjustments", element: <PagePlaceholder title="Stock Adjustments" /> },
+  { path: "inventory/damaged", element: <PagePlaceholder title="Damaged Stock" /> },
+  { path: "inventory/transfers", element: <PagePlaceholder title="Stock Transfers" /> },
+  { path: "inventory/valuation", element: <PagePlaceholder title="Inventory Valuation" /> },
+  { path: "batches", element: <PagePlaceholder title="Batches" /> },
+  { path: "batches/:id", element: <PagePlaceholder title="Batch Form" /> },
+  { path: "batches/:id/stock", element: <PagePlaceholder title="Batch-wise Stock" /> },
 
   // Suppliers & Purchases
   { path: "suppliers", element: <SupplierListPage /> },
+  { path: "suppliers/:id", element: <PagePlaceholder title="Supplier Form" /> },
+  { path: "suppliers/:id/purchases", element: <PagePlaceholder title="Supplier Purchase History" /> },
+  { path: "suppliers/:id/payments", element: <PagePlaceholder title="Supplier Payments" /> },
+  { path: "suppliers/:id/products", element: <PagePlaceholder title="Supplier Products" /> },
+  { path: "suppliers/:id/performance", element: <PagePlaceholder title="Supplier Performance" /> },
+  { path: "suppliers/compare", element: <PagePlaceholder title="Supplier Comparison" /> },
   { path: "purchases", element: <PurchaseListPage /> },
+  { path: "purchases/:id", element: <PagePlaceholder title="Purchase Order Details" /> },
+  { path: "purchases/:id/receipts", element: <PagePlaceholder title="Goods Receipt History" /> },
+  { path: "purchase-returns", element: <PagePlaceholder title="Purchase Returns" /> },
+  { path: "purchase-returns/:id", element: <PagePlaceholder title="Purchase Return Form" /> },
 
-  // Remaining placeholders
+  // Sales
   { path: "sales", element: <SalesListPage /> },
-  { path: "customers", element: <PagePlaceholder title="Customers" /> },
-  { path: "reports", element: <PagePlaceholder title="Reports" /> },
+  { path: "sales/:id", element: <PagePlaceholder title="Sale Details" /> },
+  { path: "sales-returns", element: <PagePlaceholder title="Sales Returns" /> },
+  { path: "sales-returns/:id", element: <PagePlaceholder title="Sales Return Form" /> },
+
+  // Expenses & Payments
+  { path: "expenses", element: <PagePlaceholder title="Expenses" /> },
+  { path: "expenses/:id", element: <PagePlaceholder title="Expense Form" /> },
+  { path: "payments", element: <PagePlaceholder title="Payments" /> },
+  { path: "payments/:id", element: <PagePlaceholder title="Payment Details" /> },
+  { path: "payments/settings", element: <PagePlaceholder title="Payment Gateway Settings" /> },
+
+  // Reports & Analytics
+  { path: "reports", element: <PagePlaceholder title="Reports Dashboard" /> },
+  { path: "reports/sales", element: <PagePlaceholder title="Sales Analytics" /> },
+  { path: "reports/profit", element: <PagePlaceholder title="Profit Analytics" /> },
+  { path: "reports/inventory", element: <PagePlaceholder title="Inventory Analytics" /> },
+  { path: "reports/branch", element: <PagePlaceholder title="Branch Analytics" /> },
+  { path: "reports/expenses", element: <PagePlaceholder title="Expense Analysis" /> },
+  { path: "reports/products", element: <PagePlaceholder title="Product Performance" /> },
+  { path: "reports/reorder", element: <PagePlaceholder title="Reorder Recommendations" /> },
+  { path: "reports/reorder/:productId", element: <PagePlaceholder title="Reorder Details" /> },
+  { path: "reports/risk", element: <PagePlaceholder title="Inventory Risk" /> },
+  { path: "reports/risk/:productId", element: <PagePlaceholder title="Inventory Risk Details" /> },
+
+  // Notifications & Audit
+  { path: "notifications", element: <PagePlaceholder title="Notifications" /> },
+  { path: "notifications/preferences", element: <PagePlaceholder title="Notification Preferences" /> },
+  { path: "audit-logs", element: <PagePlaceholder title="Audit Logs" /> },
+  { path: "audit-logs/:id", element: <PagePlaceholder title="Audit Log Details" /> },
+
+  // Settings
   { path: "settings", element: <PagePlaceholder title="Settings" /> },
+  { path: "search", element: <PagePlaceholder title="Global Search" /> },
 
   // POS nested under role base
   { path: "pos", element: <Navigate to="new-sale" replace /> },
