@@ -1,4 +1,4 @@
-
+// frontend/src/components/UI/ToastContext.ts
 import { createContext, useContext } from "react";
 
 export type ToastVariant = "success" | "error" | "info" | "warning";

@@ -71,11 +71,17 @@ export function defaultLandingFor(
   if (principalType === 'SUPPLIER_PORTAL') return '/supplier/dashboard';
   if (principalType === 'CUSTOMER_PORTAL') return '/customer/dashboard';
   switch (role) {
-    case 'SUPER_ADMIN': return '/platform-admin/dashboard';
-    case 'OWNER': return '/owner/dashboard';
-    case 'MANAGER': return '/manager/dashboard';
-    case 'INVENTORY_STAFF': return '/inventory/dashboard';
-    case 'CASHIER': return '/pos/new-sale';
-    default: return '/login';
+    case 'SUPER_ADMIN':
+      return '/platform-admin/dashboard';
+    case 'OWNER':
+      return '/owner/dashboard';
+    case 'MANAGER':
+      return '/manager/dashboard';
+    case 'INVENTORY_STAFF':
+      return '/inventory/dashboard';
+    case 'CASHIER':
+      return '/pos/new-sale';
+    default:
+      return '/login';
   }
 }
