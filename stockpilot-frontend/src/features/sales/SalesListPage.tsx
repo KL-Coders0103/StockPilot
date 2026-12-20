@@ -1,29 +1,29 @@
 // frontend/src/features/sales/SalesListPage.tsx
-import { useState } from 'react';
-import PageHeader from '../../components/UI/PageHeader';
-import DataTable, { type Column } from '../../components/UI/DataTable';
-import Pagination from '../../components/UI/Pagination';
-import Badge from '../../components/UI/Badge';
-import Select from '../../components/UI/Select';
-import Button from '../../components/UI/Button';
-import EmptyState from '../../components/UI/EmptyState';
-import { useSales } from './useSales';
-import type { Sale } from './types';
+import { useState } from "react";
+import PageHeader from "../../components/ui/PageHeader";
+import DataTable, { type Column } from "../../components/ui/DataTable";
+import Pagination from "../../components/ui/Pagination";
+import Badge from "../../components/ui/Badge";
+import Select from "../../components/ui/Select";
+import Button from "../../components/ui/Button";
+import EmptyState from "../../components/ui/EmptyState";
+import { useSales } from "./useSales";
+import type { Sale } from "./types";
 
 const PAYMENT_VARIANT: Record<
-  Sale['paymentStatus'],
-  'success' | 'warning' | 'danger' | 'neutral'
+  Sale["paymentStatus"],
+  "success" | "warning" | "danger" | "neutral"
 > = {
-  PAID: 'success',
-  PENDING: 'warning',
-  FAILED: 'danger',
-  REFUNDED: 'neutral',
+  PAID: "success",
+  PENDING: "warning",
+  FAILED: "danger",
+  REFUNDED: "neutral",
 };
 
 export default function SalesListPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState("");
 
   const { sales, total, loading, error, refetch } = useSales({
     page: page - 1,
@@ -32,28 +32,38 @@ export default function SalesListPage() {
   });
 
   const columns: Column<Sale>[] = [
-    { key: 'invoiceNumber', header: 'Invoice #', sortable: true },
+    { key: "invoiceNumber", header: "Invoice #", sortable: true },
     {
-      key: 'createdAt',
-      header: 'Date',
+      key: "createdAt",
+      header: "Date",
       render: (s) => new Date(s.createdAt).toLocaleString(),
     },
-    { key: 'customerName', header: 'Customer', render: (s) => s.customerName || 'Walk-in' },
-    { key: 'cashierName', header: 'Cashier', render: (s) => s.cashierName || '—' },
     {
-      key: 'total',
-      header: 'Total',
-      align: 'right',
+      key: "customerName",
+      header: "Customer",
+      render: (s) => s.customerName || "Walk-in",
+    },
+    {
+      key: "cashierName",
+      header: "Cashier",
+      render: (s) => s.cashierName || "—",
+    },
+    {
+      key: "total",
+      header: "Total",
+      align: "right",
       render: (s) => `₹${Number(s.total ?? 0).toFixed(2)}`,
     },
     {
-      key: 'paymentMethod',
-      header: 'Payment',
-      render: (s) => <Badge variant="info">{s.paymentMethod.replace('_', ' ')}</Badge>,
+      key: "paymentMethod",
+      header: "Payment",
+      render: (s) => (
+        <Badge variant="info">{s.paymentMethod.replace("_", " ")}</Badge>
+      ),
     },
     {
-      key: 'paymentStatus',
-      header: 'Status',
+      key: "paymentStatus",
+      header: "Status",
       render: (s) => (
         <Badge variant={PAYMENT_VARIANT[s.paymentStatus]} dot>
           {s.paymentStatus}
@@ -78,11 +88,11 @@ export default function SalesListPage() {
             setPage(1);
           }}
           options={[
-            { value: '', label: 'All statuses' },
-            { value: 'PAID', label: 'Paid' },
-            { value: 'PENDING', label: 'Pending' },
-            { value: 'FAILED', label: 'Failed' },
-            { value: 'REFUNDED', label: 'Refunded' },
+            { value: "", label: "All statuses" },
+            { value: "PAID", label: "Paid" },
+            { value: "PENDING", label: "Pending" },
+            { value: "FAILED", label: "Failed" },
+            { value: "REFUNDED", label: "Refunded" },
           ]}
         />
       </div>

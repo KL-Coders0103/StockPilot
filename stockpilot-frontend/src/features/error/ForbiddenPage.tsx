@@ -1,9 +1,8 @@
-
-import { useNavigate } from 'react-router-dom';
-import Button from '../../components/UI/Button';
-import EmptyState from '../../components/UI/EmptyState';
-import Card from '../../components/UI/Card';
-import { useAuthStore, defaultLandingFor } from '../../store/authStore';
+import { useNavigate } from "react-router-dom";
+import Button from "../../components/ui/Button";
+import EmptyState from "../../components/ui/EmptyState";
+import Card from "../../components/ui/Card";
+import { useAuthStore, defaultLandingFor } from "../../store/authStore";
 
 /**
  * 403 — Access Denied
@@ -21,7 +20,7 @@ export default function ForbiddenPage() {
   const handleGoHome = () => {
     // Not logged in → send to login
     if (!accessToken || !principalType) {
-      navigate('/login', { replace: true });
+      navigate("/login", { replace: true });
       return;
     }
     navigate(defaultLandingFor(principalType, role), { replace: true });
@@ -37,10 +36,7 @@ export default function ForbiddenPage() {
             action={
               <div className="flex flex-col sm:flex-row gap-2 justify-center">
                 <Button onClick={handleGoHome}>Go to my dashboard</Button>
-                <Button
-                  variant="ghost"
-                  onClick={() => navigate(-1)}
-                >
+                <Button variant="ghost" onClick={() => navigate(-1)}>
                   ← Go back
                 </Button>
               </div>

@@ -1,16 +1,21 @@
 // frontend/src/portals/business/BusinessLayout.tsx
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../../store/authStore';
-import type { Role } from '../../store/authStore';
-import Button from '../../components/UI/Button';
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../store/authStore";
+import type { Role } from "../../store/authStore";
+import Button from "../../components/ui/Button";
 
 function getBasePath(role: Role | null): string {
   switch (role) {
-    case 'OWNER': return '/owner';
-    case 'MANAGER': return '/manager';
-    case 'INVENTORY_STAFF': return '/inventory';
-    case 'CASHIER': return '/pos';
-    default: return '/owner';
+    case "OWNER":
+      return "/owner";
+    case "MANAGER":
+      return "/manager";
+    case "INVENTORY_STAFF":
+      return "/inventory";
+    case "CASHIER":
+      return "/pos";
+    default:
+      return "/owner";
   }
 }
 
@@ -27,33 +32,111 @@ export default function BusinessLayout() {
   const base = getBasePath(role);
 
   const menuItems: MenuItem[] = [
-    { label: 'Dashboard', path: `${base}/dashboard`, roles: ['OWNER', 'MANAGER', 'INVENTORY_STAFF', 'CASHIER'] },
-    { label: 'POS', path: `${base}/pos/new-sale`, roles: ['OWNER', 'MANAGER', 'CASHIER'] },
-    { label: 'Products', path: `${base}/products`, roles: ['OWNER', 'MANAGER', 'INVENTORY_STAFF'], end: true },
-    { label: 'Categories', path: `${base}/categories`, roles: ['OWNER', 'MANAGER', 'INVENTORY_STAFF'] },
-    { label: 'Units', path: `${base}/units`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Customers', path: `${base}/customers`, roles: ['OWNER', 'MANAGER', 'CASHIER'] },
-    { label: 'Inventory', path: `${base}/inventory`, roles: ['OWNER', 'MANAGER', 'INVENTORY_STAFF'], end: true },
-    { label: 'Batches', path: `${base}/batches`, roles: ['OWNER', 'MANAGER', 'INVENTORY_STAFF'] },
-    { label: 'Stock Counts', path: `${base}/inventory/counts`, roles: ['OWNER', 'MANAGER', 'INVENTORY_STAFF'] },
-    { label: 'Purchases', path: `${base}/purchases`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Purchase Returns', path: `${base}/purchase-returns`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Suppliers', path: `${base}/suppliers`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Branches', path: `${base}/branches`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Employees', path: `${base}/employees`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Sales', path: `${base}/sales`, roles: ['OWNER', 'MANAGER', 'CASHIER'] },
-    { label: 'Sales Returns', path: `${base}/sales-returns`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Expenses', path: `${base}/expenses`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Payments', path: `${base}/payments`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Reports', path: `${base}/reports`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Notifications', path: `${base}/notifications`, roles: ['OWNER', 'MANAGER', 'INVENTORY_STAFF', 'CASHIER'] },
-    { label: 'Audit Logs', path: `${base}/audit-logs`, roles: ['OWNER', 'MANAGER'] },
-    { label: 'Settings', path: `${base}/settings`, roles: ['OWNER'] },
+    {
+      label: "Dashboard",
+      path: `${base}/dashboard`,
+      roles: ["OWNER", "MANAGER", "INVENTORY_STAFF", "CASHIER"],
+    },
+    {
+      label: "POS",
+      path: `${base}/pos/new-sale`,
+      roles: ["OWNER", "MANAGER", "CASHIER"],
+    },
+    {
+      label: "Products",
+      path: `${base}/products`,
+      roles: ["OWNER", "MANAGER", "INVENTORY_STAFF"],
+      end: true,
+    },
+    {
+      label: "Categories",
+      path: `${base}/categories`,
+      roles: ["OWNER", "MANAGER", "INVENTORY_STAFF"],
+    },
+    { label: "Units", path: `${base}/units`, roles: ["OWNER", "MANAGER"] },
+    {
+      label: "Customers",
+      path: `${base}/customers`,
+      roles: ["OWNER", "MANAGER", "CASHIER"],
+    },
+    {
+      label: "Inventory",
+      path: `${base}/inventory`,
+      roles: ["OWNER", "MANAGER", "INVENTORY_STAFF"],
+      end: true,
+    },
+    {
+      label: "Batches",
+      path: `${base}/batches`,
+      roles: ["OWNER", "MANAGER", "INVENTORY_STAFF"],
+    },
+    {
+      label: "Stock Counts",
+      path: `${base}/inventory/counts`,
+      roles: ["OWNER", "MANAGER", "INVENTORY_STAFF"],
+    },
+    {
+      label: "Purchases",
+      path: `${base}/purchases`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    {
+      label: "Purchase Returns",
+      path: `${base}/purchase-returns`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    {
+      label: "Suppliers",
+      path: `${base}/suppliers`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    {
+      label: "Branches",
+      path: `${base}/branches`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    {
+      label: "Employees",
+      path: `${base}/employees`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    {
+      label: "Sales",
+      path: `${base}/sales`,
+      roles: ["OWNER", "MANAGER", "CASHIER"],
+    },
+    {
+      label: "Sales Returns",
+      path: `${base}/sales-returns`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    {
+      label: "Expenses",
+      path: `${base}/expenses`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    {
+      label: "Payments",
+      path: `${base}/payments`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    { label: "Reports", path: `${base}/reports`, roles: ["OWNER", "MANAGER"] },
+    {
+      label: "Notifications",
+      path: `${base}/notifications`,
+      roles: ["OWNER", "MANAGER", "INVENTORY_STAFF", "CASHIER"],
+    },
+    {
+      label: "Audit Logs",
+      path: `${base}/audit-logs`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    { label: "Settings", path: `${base}/settings`, roles: ["OWNER"] },
   ];
 
   const handleLogout = () => {
     logout();
-    navigate('/login', { replace: true });
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -70,7 +153,7 @@ export default function BusinessLayout() {
                 end={item.end}
                 className={({ isActive }) =>
                   `block px-3 py-2 rounded ${
-                    isActive ? 'bg-orange text-white' : 'hover:bg-brown'
+                    isActive ? "bg-orange text-white" : "hover:bg-brown"
                   }`
                 }
               >
@@ -78,7 +161,11 @@ export default function BusinessLayout() {
               </NavLink>
             ))}
         </nav>
-        <Button variant="primary" onClick={handleLogout} className="mt-6 w-full">
+        <Button
+          variant="primary"
+          onClick={handleLogout}
+          className="mt-6 w-full"
+        >
           Logout
         </Button>
       </aside>

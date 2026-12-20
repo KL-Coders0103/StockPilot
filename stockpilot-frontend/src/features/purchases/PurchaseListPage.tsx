@@ -1,12 +1,12 @@
 // frontend/src/features/purchases/PurchaseListPage.tsx
 import { useState } from "react";
-import PageHeader from "../../components/UI/PageHeader";
-import DataTable, { type Column } from "../../components/UI/DataTable";
-import Pagination from "../../components/UI/Pagination";
-import Badge from "../../components/UI/Badge";
-import Select from "../../components/UI/Select";
-import Button from "../../components/UI/Button";
-import EmptyState from "../../components/UI/EmptyState";
+import PageHeader from "../../components/ui/PageHeader";
+import DataTable, { type Column } from "../../components/ui/DataTable";
+import Pagination from "../../components/ui/Pagination";
+import Badge from "../../components/ui/Badge";
+import Select from "../../components/ui/Select";
+import Button from "../../components/ui/Button";
+import EmptyState from "../../components/ui/EmptyState";
 import { usePurchases } from "./usePurchases";
 import PurchaseFormModal from "./PurchaseFormModal";
 import PurchaseReceiveModal from "./PurchaseReceiveModal";

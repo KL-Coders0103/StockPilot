@@ -1,10 +1,10 @@
 import { useState } from "react";
-import Modal from "../../components/UI/Modal";
-import Input from "../../components/UI/Input";
-import TextArea from "../../components/UI/TextArea";
-import Button from "../../components/UI/Button";
+import Modal from "../../components/ui/Modal";
+import Input from "../../components/ui/Input";
+import TextArea from "../../components/ui/TextArea";
+import Button from "../../components/ui/Button";
 import { api } from "../../services/api";
-import { useToast } from "../../components/UI/ToastContext";
+import { useToast } from "../../components/ui/ToastContext";
 import type { Category } from "./useCategories";
 import { getErrorMessage } from "../../utils/errorHelper";
 

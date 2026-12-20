@@ -1,49 +1,48 @@
-
-import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
-import { api } from '../../services/api';
-import { useAuthStore } from '../../store/authStore';
-import Button from '../../components/UI/Button';
-import Input from '../../components/UI/Input';
-import Select from '../../components/UI/Select';
-import Card from '../../components/UI/Card';
-import PageHeader from '../../components/UI/PageHeader';
-import Alert from '../../components/UI/Alert';
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import axios from "axios";
+import { api } from "../../services/api";
+import { useAuthStore } from "../../store/authStore";
+import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
+import Select from "../../components/ui/Select";
+import Card from "../../components/ui/Card";
+import PageHeader from "../../components/ui/PageHeader";
+import Alert from "../../components/ui/Alert";
 
 const BUSINESS_TYPES = [
-  { value: 'GROCERY', label: 'Grocery / Kirana' },
-  { value: 'ELECTRONICS', label: 'Electronics' },
-  { value: 'CLOTHING', label: 'Clothing / Apparel' },
-  { value: 'PHARMACY', label: 'Pharmacy' },
-  { value: 'HARDWARE', label: 'Hardware' },
-  { value: 'STATIONERY', label: 'Stationery' },
-  { value: 'OTHER', label: 'Other' },
+  { value: "GROCERY", label: "Grocery / Kirana" },
+  { value: "ELECTRONICS", label: "Electronics" },
+  { value: "CLOTHING", label: "Clothing / Apparel" },
+  { value: "PHARMACY", label: "Pharmacy" },
+  { value: "HARDWARE", label: "Hardware" },
+  { value: "STATIONERY", label: "Stationery" },
+  { value: "OTHER", label: "Other" },
 ];
 
 export default function RegisterPage() {
   const [form, setForm] = useState({
-    name: '',
-    email: '',
-    password: '',
-    businessName: '',
-    businessType: 'GROCERY',
+    name: "",
+    email: "",
+    password: "",
+    businessName: "",
+    businessType: "GROCERY",
   });
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const setAuth = useAuthStore((s) => s.setAuth);
 
   const onChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
     try {
-      const { data } = await api.post('/auth/register', form);
+      const { data } = await api.post("/auth/register", form);
       setAuth({
         accessToken: data.accessToken,
         refreshToken: data.refreshToken,
@@ -52,18 +51,18 @@ export default function RegisterPage() {
         role: data.role,
         principalType: data.principalType,
       });
-      navigate('/owner/dashboard', { replace: true });
+      navigate("/owner/dashboard", { replace: true });
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         if (err.response?.status === 409) {
-          setError('An account with this email already exists.');
+          setError("An account with this email already exists.");
         } else if (!err.response) {
-          setError('Cannot reach server. Check your connection.');
+          setError("Cannot reach server. Check your connection.");
         } else {
-          setError(err.response.data?.message || 'Registration failed.');
+          setError(err.response.data?.message || "Registration failed.");
         }
       } else {
-        setError('Registration failed.');
+        setError("Registration failed.");
       }
     } finally {
       setLoading(false);

@@ -1,13 +1,12 @@
 // frontend/src/features/purchases/PurchaseReceiveModal.tsx
 import { useState } from "react";
-import Modal from "../../components/UI/Modal";
-import Input from "../../components/UI/Input";
-import Button from "../../components/UI/Button";
+import Modal from "../../components/ui/Modal";
+import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
 import { api } from "../../services/api";
-import { useToast } from "../../components/UI/ToastContext";
+import { useToast } from "../../components/ui/ToastContext";
 import { getErrorMessage } from "../../utils/errorHelper";
 import type { PurchaseOrder } from "./types";
-
 
 interface Props {
   open: boolean;

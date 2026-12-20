@@ -1,9 +1,9 @@
 // frontend/src/routes/SupplierPortalRoutes.tsx
 import type { RouteObject } from 'react-router-dom';
 import { Navigate } from 'react-router-dom';
-import RouteGuard from '../components/RouteGuard';
+import RouteGuard from '../app/RouteGuard';
 import ExternalLayout from '../portals/external/ExternalLayout';
-import PagePlaceholder from '../components/UI/PagePlaceholder';
+import PagePlaceholder from '../components/ui/PagePlaceholder';
 
 const supplierPortalRoutes: RouteObject = {
   path: '/supplier',

@@ -1,19 +1,22 @@
 // frontend/src/features/businesses/EmployeeListPage.tsx
-import { useState } from 'react';
-import PageHeader from '../../components/UI/PageHeader';
-import DataTable, { type Column } from '../../components/UI/DataTable';
-import Badge from '../../components/UI/Badge';
-import Button from '../../components/UI/Button';
-import EmptyState from '../../components/UI/EmptyState';
-import { useEmployees } from './useEmployees';
-import EmployeeFormModal from './EmployeeFormModal';
-import type { Employee } from './types';
+import { useState } from "react";
+import PageHeader from "../../components/ui/PageHeader";
+import DataTable, { type Column } from "../../components/ui/DataTable";
+import Badge from "../../components/ui/Badge";
+import Button from "../../components/ui/Button";
+import EmptyState from "../../components/ui/EmptyState";
+import { useEmployees } from "./useEmployees";
+import EmployeeFormModal from "./EmployeeFormModal";
+import type { Employee } from "./types";
 
-const ROLE_VARIANT: Record<Employee['role'], 'info' | 'purple' | 'warning' | 'success'> = {
-  OWNER: 'purple',
-  MANAGER: 'info',
-  INVENTORY_STAFF: 'warning',
-  CASHIER: 'success',
+const ROLE_VARIANT: Record<
+  Employee["role"],
+  "info" | "purple" | "warning" | "success"
+> = {
+  OWNER: "purple",
+  MANAGER: "info",
+  INVENTORY_STAFF: "warning",
+  CASHIER: "success",
 };
 
 export default function EmployeeListPage() {
@@ -23,8 +26,8 @@ export default function EmployeeListPage() {
 
   const columns: Column<Employee>[] = [
     {
-      key: 'name',
-      header: 'Employee',
+      key: "name",
+      header: "Employee",
       render: (e) => (
         <div>
           <div className="font-medium">{e.name}</div>
@@ -33,18 +36,30 @@ export default function EmployeeListPage() {
       ),
     },
     {
-      key: 'role',
-      header: 'Role',
-      render: (e) => <Badge variant={ROLE_VARIANT[e.role]}>{e.role.replace('_', ' ')}</Badge>,
-    },
-    { key: 'branchName', header: 'Branch', render: (e) => e.branchName || 'All branches' },
-    { key: 'phone', header: 'Phone', render: (e) => e.phone || '—' },
-    {
-      key: 'actions',
-      header: '',
+      key: "role",
+      header: "Role",
       render: (e) => (
-        <Button variant="ghost" size="sm"
-          onClick={() => { setEditing(e); setModalOpen(true); }}>
+        <Badge variant={ROLE_VARIANT[e.role]}>{e.role.replace("_", " ")}</Badge>
+      ),
+    },
+    {
+      key: "branchName",
+      header: "Branch",
+      render: (e) => e.branchName || "All branches",
+    },
+    { key: "phone", header: "Phone", render: (e) => e.phone || "—" },
+    {
+      key: "actions",
+      header: "",
+      render: (e) => (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            setEditing(e);
+            setModalOpen(true);
+          }}
+        >
           Edit
         </Button>
       ),
@@ -56,19 +71,41 @@ export default function EmployeeListPage() {
       <PageHeader
         title="Employees"
         subtitle="Manage team members and roles (US-EMP-01)"
-        actions={<Button onClick={() => { setEditing(null); setModalOpen(true); }}>Add Employee</Button>}
+        actions={
+          <Button
+            onClick={() => {
+              setEditing(null);
+              setModalOpen(true);
+            }}
+          >
+            Add Employee
+          </Button>
+        }
       />
       {!loading && error ? (
-        <EmptyState title="Could not load employees" description={error}
-          action={<Button onClick={refetch}>Retry</Button>} />
+        <EmptyState
+          title="Could not load employees"
+          description={error}
+          action={<Button onClick={refetch}>Retry</Button>}
+        />
       ) : (
-        <DataTable columns={columns} data={employees} rowKey={(e) => e.id}
-          loading={loading} emptyTitle="No employees yet"
-          emptyDescription="Add team members and assign them to branches." />
+        <DataTable
+          columns={columns}
+          data={employees}
+          rowKey={(e) => e.id}
+          loading={loading}
+          emptyTitle="No employees yet"
+          emptyDescription="Add team members and assign them to branches."
+        />
       )}
       {modalOpen && (
-        <EmployeeFormModal key={editing?.id ?? 'new'} open={modalOpen}
-          onClose={() => setModalOpen(false)} onSaved={refetch} employee={editing} />
+        <EmployeeFormModal
+          key={editing?.id ?? "new"}
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          onSaved={refetch}
+          employee={editing}
+        />
       )}
     </div>
   );
