@@ -111,3 +111,32 @@ export function useSupplierInvoices() {
 
   return { invoices, loading, error, refetch: fetchInvoices };
 }
+
+export async function acknowledgePurchaseOrder(id: string): Promise<void> {
+  await api.post(`/supplier-portal/purchase-orders/${id}/acknowledge`);
+}
+
+export async function updateDeliveryDate(
+  id: string,
+  deliveryDate: string
+): Promise<void> {
+  await api.post(`/supplier-portal/purchase-orders/${id}/delivery-update`, {
+    deliveryDate,
+  });
+}
+
+export async function uploadSupplierInvoice(payload: {
+  poId: string;
+  invoiceNumber: string;
+  amount: number;
+  file: File;
+}): Promise<void> {
+  const formData = new FormData();
+  formData.append('poId', payload.poId);
+  formData.append('invoiceNumber', payload.invoiceNumber);
+  formData.append('amount', String(payload.amount));
+  formData.append('file', payload.file);
+  await api.post('/supplier-portal/invoices/upload', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+}

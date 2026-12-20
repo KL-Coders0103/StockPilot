@@ -1,22 +1,19 @@
-// frontend/src/features/businesses/EmployeeListPage.tsx
-import { useState } from "react";
-import PageHeader from "../../components/ui/PageHeader";
-import DataTable, { type Column } from "../../components/ui/DataTable";
-import Badge from "../../components/ui/Badge";
-import Button from "../../components/ui/Button";
-import EmptyState from "../../components/ui/EmptyState";
-import { useEmployees } from "./useEmployees";
-import EmployeeFormModal from "./EmployeeFormModal";
-import type { Employee } from "./types";
+import { useState } from 'react';
+import PageHeader from '../../components/ui/PageHeader';
+import DataTable, { type Column } from '../../components/ui/DataTable';
+import Badge from '../../components/ui/Badge';
+import Button from '../../components/ui/Button';
+import EmptyState from '../../components/ui/EmptyState';
+import { useEmployees } from './useEmployees';
+import EmployeeFormModal from './EmployeeFormModal';
+import type { Employee } from './types';
+import { exportToCsv } from '../../utils/csvExport';
 
-const ROLE_VARIANT: Record<
-  Employee["role"],
-  "info" | "purple" | "warning" | "success"
-> = {
-  OWNER: "purple",
-  MANAGER: "info",
-  INVENTORY_STAFF: "warning",
-  CASHIER: "success",
+const ROLE_VARIANT: Record<Employee['role'], 'info' | 'purple' | 'warning' | 'success'> = {
+  OWNER: 'purple',
+  MANAGER: 'info',
+  INVENTORY_STAFF: 'warning',
+  CASHIER: 'success',
 };
 
 export default function EmployeeListPage() {
@@ -26,8 +23,8 @@ export default function EmployeeListPage() {
 
   const columns: Column<Employee>[] = [
     {
-      key: "name",
-      header: "Employee",
+      key: 'name',
+      header: 'Employee',
       render: (e) => (
         <div>
           <div className="font-medium">{e.name}</div>
@@ -36,21 +33,15 @@ export default function EmployeeListPage() {
       ),
     },
     {
-      key: "role",
-      header: "Role",
-      render: (e) => (
-        <Badge variant={ROLE_VARIANT[e.role]}>{e.role.replace("_", " ")}</Badge>
-      ),
+      key: 'role',
+      header: 'Role',
+      render: (e) => <Badge variant={ROLE_VARIANT[e.role]}>{e.role.replace('_', ' ')}</Badge>,
     },
+    { key: 'branchName', header: 'Branch', render: (e) => e.branchName || 'All branches' },
+    { key: 'phone', header: 'Phone', render: (e) => e.phone || '—' },
     {
-      key: "branchName",
-      header: "Branch",
-      render: (e) => e.branchName || "All branches",
-    },
-    { key: "phone", header: "Phone", render: (e) => e.phone || "—" },
-    {
-      key: "actions",
-      header: "",
+      key: 'actions',
+      header: '',
       render: (e) => (
         <Button
           variant="ghost"
@@ -66,20 +57,33 @@ export default function EmployeeListPage() {
     },
   ];
 
+  const handleExport = () => {
+    exportToCsv('employees', employees, [
+      { key: 'name', header: 'Name' },
+      { key: 'email', header: 'Email' },
+      { key: 'phone', header: 'Phone' },
+      { key: 'role', header: 'Role' },
+      { key: 'branchName', header: 'Branch' },
+    ]);
+  };
+
   return (
     <div className="sp-page">
       <PageHeader
         title="Employees"
         subtitle="Manage team members and roles (US-EMP-01)"
         actions={
-          <Button
-            onClick={() => {
-              setEditing(null);
-              setModalOpen(true);
-            }}
-          >
-            Add Employee
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="secondary" onClick={handleExport}>Export CSV</Button>
+            <Button
+              onClick={() => {
+                setEditing(null);
+                setModalOpen(true);
+              }}
+            >
+              Add Employee
+            </Button>
+          </div>
         }
       />
       {!loading && error ? (
@@ -100,7 +104,7 @@ export default function EmployeeListPage() {
       )}
       {modalOpen && (
         <EmployeeFormModal
-          key={editing?.id ?? "new"}
+          key={editing?.id ?? 'new'}
           open={modalOpen}
           onClose={() => setModalOpen(false)}
           onSaved={refetch}

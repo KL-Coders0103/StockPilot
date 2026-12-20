@@ -1,149 +1,171 @@
-// frontend/src/features/purchases/PurchaseListPage.tsx
-import { useState } from "react";
-import PageHeader from "../../components/ui/PageHeader";
-import DataTable, { type Column } from "../../components/ui/DataTable";
-import Pagination from "../../components/ui/Pagination";
-import Badge from "../../components/ui/Badge";
-import Select from "../../components/ui/Select";
-import Button from "../../components/ui/Button";
-import EmptyState from "../../components/ui/EmptyState";
-import { usePurchases } from "../purchases/usePurchases";
-import PurchaseFormModal from "../purchases/PurchaseFormModal";
-import PurchaseReceiveModal from "../purchases/PurchaseReceiveModal";
-import type { PurchaseOrder, PurchaseStatus } from "../purchases/types";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import PageHeader from '../../components/ui/PageHeader';
+import DataTable, { type Column } from '../../components/ui/DataTable';
+import Pagination from '../../components/ui/Pagination';
+import Input from '../../components/ui/Input';
+import Select from '../../components/ui/Select';
+import Badge from '../../components/ui/Badge';
+import Button from '../../components/ui/Button';
+import { useProducts } from './useProducts';
+import { useCategories } from '../categories/useCategories';
+import ProductFormModal from './ProductFormModal';
+import type { Product } from './types';
+import { exportToCsv } from '../../utils/csvExport';
 
-const STATUS_VARIANT: Record<
-  PurchaseStatus,
-  "neutral" | "info" | "warning" | "success" | "purple" | "danger"
-> = {
-  DRAFT: "neutral",
-  SUBMITTED: "info",
-  PARTIALLY_RECEIVED: "warning",
-  RECEIVED: "success",
-  CLOSED: "purple",
-  CANCELLED: "danger",
-};
+export default function ProductListPage() {
+  const navigate = useNavigate();
+  const { categories } = useCategories();
 
-export default function PurchaseListPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [status, setStatus] = useState("");
-  const [createOpen, setCreateOpen] = useState(false);
-  const [receiving, setReceiving] = useState<PurchaseOrder | null>(null);
+  const [search, setSearch] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editing, setEditing] = useState<Product | null>(null);
 
-  const { orders, total, loading, error, refetch } = usePurchases({
+  const { products, total, loading, refetch } = useProducts({
     page: page - 1,
     size: pageSize,
-    status: status || undefined,
+    search,
+    categoryId,
   });
 
-  const columns: Column<PurchaseOrder>[] = [
+  const columns: Column<Product>[] = [
     {
-      key: "poNumber",
-      header: "PO Number",
-      render: (o) => <span className="font-semibold">{o.poNumber}</span>,
+      key: 'name',
+      header: 'Product',
+      sortable: true,
+      render: (p) => (
+        <div>
+          <div className="font-medium">{p.name}</div>
+          <div className="text-xs text-gray-500">SKU: {p.sku}</div>
+        </div>
+      ),
+    },
+    { key: 'categoryName', header: 'Category', render: (p) => p.categoryName || '—' },
+    { key: 'unitName', header: 'Unit', render: (p) => p.unitName || '—' },
+    {
+      key: 'purchasePrice',
+      header: 'Purchase',
+      align: 'right',
+      render: (p) => `₹${Number(p.purchasePrice ?? 0).toFixed(2)}`,
     },
     {
-      key: "supplierName",
-      header: "Supplier",
-      render: (o) => o.supplierName || "—",
+      key: 'sellingPrice',
+      header: 'Selling',
+      align: 'right',
+      render: (p) => `₹${Number(p.sellingPrice ?? 0).toFixed(2)}`,
     },
     {
-      key: "branchName",
-      header: "Branch",
-      render: (o) => o.branchName || "—",
+      key: 'onHandQty',
+      header: 'Stock',
+      align: 'right',
+      render: (p) => {
+        const qty = p.onHandQty ?? 0;
+        const reorder = p.reorderLevel ?? 0;
+        const low = qty <= reorder;
+        return (
+          <Badge variant={qty === 0 ? 'danger' : low ? 'warning' : 'success'}>
+            {qty}
+          </Badge>
+        );
+      },
     },
     {
-      key: "createdAt",
-      header: "Date",
-      render: (o) => new Date(o.createdAt).toLocaleDateString(),
-    },
-    {
-      key: "totalAmount",
-      header: "Total",
-      align: "right",
-      render: (o) => `₹${Number(o.totalAmount ?? 0).toFixed(2)}`,
-    },
-    {
-      key: "status",
-      header: "Status",
-      render: (o) => (
-        <Badge variant={STATUS_VARIANT[o.status]} dot>
-          {o.status.replace("_", " ")}
+      key: 'status',
+      header: 'Status',
+      render: (p) => (
+        <Badge variant={p.status === 'ACTIVE' ? 'success' : 'neutral'} dot>
+          {p.status}
         </Badge>
       ),
     },
     {
-      key: "actions",
-      header: "",
-      render: (o) =>
-        o.status === "SUBMITTED" || o.status === "PARTIALLY_RECEIVED" ? (
-          <Button
-            size="sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              setReceiving(o);
-            }}
-          >
-            Receive
-          </Button>
-        ) : null,
+      key: 'actions',
+      header: '',
+      render: (p) => (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={(e) => {
+            e.stopPropagation();
+            setEditing(p);
+            setModalOpen(true);
+          }}
+        >
+          Edit
+        </Button>
+      ),
     },
   ];
+
+  const handleExport = () => {
+    exportToCsv('products', products, [
+      { key: 'name', header: 'Name' },
+      { key: 'sku', header: 'SKU' },
+      { key: 'barcode', header: 'Barcode' },
+      { key: 'categoryName', header: 'Category' },
+      { key: 'unitName', header: 'Unit' },
+      { key: 'purchasePrice', header: 'Purchase Price' },
+      { key: 'sellingPrice', header: 'Selling Price' },
+      { key: 'onHandQty', header: 'On Hand' },
+      { key: 'status', header: 'Status' },
+    ]);
+  };
 
   return (
     <div className="sp-page">
       <PageHeader
-        title="Purchase Orders"
-        subtitle="Create draft POs, receive stock, and track supplier orders (US-PO-01, US-PO-02)"
+        title="Products"
+        subtitle="Manage your product catalogue (US-PROD-01, US-PROD-03)"
         actions={
-          <Button onClick={() => setCreateOpen(true)}>
-            New Purchase Order
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="secondary" onClick={handleExport}>Export CSV</Button>
+            <Button
+              onClick={() => {
+                setEditing(null);
+                setModalOpen(true);
+              }}
+            >
+              Add Product
+            </Button>
+          </div>
         }
       />
 
-      <div className="mb-4 max-w-xs">
-        <Select
-          label="Filter by status"
-          value={status}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <Input
+          placeholder="Search by name, SKU, or barcode..."
+          value={search}
           onChange={(e) => {
-            setStatus(e.target.value);
+            setSearch(e.target.value);
+            setPage(1);
+          }}
+        />
+        <Select
+          value={categoryId}
+          onChange={(e) => {
+            setCategoryId(e.target.value);
             setPage(1);
           }}
           options={[
-            { value: "", label: "All statuses" },
-            { value: "DRAFT", label: "Draft" },
-            { value: "SUBMITTED", label: "Submitted" },
-            { value: "PARTIALLY_RECEIVED", label: "Partially Received" },
-            { value: "RECEIVED", label: "Received" },
-            { value: "CLOSED", label: "Closed" },
-            { value: "CANCELLED", label: "Cancelled" },
+            { value: '', label: 'All Categories' },
+            ...categories.map((c) => ({ value: c.id, label: c.name })),
           ]}
         />
       </div>
 
-      {!loading && error ? (
-        <EmptyState
-          title="Could not load purchase orders"
-          description={error}
-          action={<Button onClick={refetch}>Retry</Button>}
-        />
-      ) : (
-        <DataTable
-          columns={columns}
-          data={orders}
-          rowKey={(o) => o.id}
-          loading={loading}
-          emptyTitle="No purchase orders yet"
-          emptyDescription="Create your first purchase order to receive stock from suppliers."
-          emptyAction={
-            <Button onClick={() => setCreateOpen(true)}>
-              New Purchase Order
-            </Button>
-          }
-        />
-      )}
+      <DataTable
+        columns={columns}
+        data={products}
+        rowKey={(p) => p.id}
+        loading={loading}
+        onRowClick={(p) => navigate(`products/${p.id}`)}
+        emptyTitle="No products found"
+        emptyDescription="Add your first product or adjust filters."
+        emptyAction={<Button onClick={() => setModalOpen(true)}>Add Product</Button>}
+      />
 
       <Pagination
         page={page}
@@ -156,23 +178,13 @@ export default function PurchaseListPage() {
         }}
       />
 
-      {createOpen && (
-        <PurchaseFormModal
-          open={createOpen}
-          onClose={() => setCreateOpen(false)}
+      {modalOpen && (
+        <ProductFormModal
+          key={editing?.id ?? 'new'}
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
           onSaved={refetch}
-        />
-      )}
-
-      {receiving && (
-        <PurchaseReceiveModal
-          open={!!receiving}
-          onClose={() => setReceiving(null)}
-          onSaved={() => {
-            setReceiving(null);
-            refetch();
-          }}
-          order={receiving}
+          product={editing}
         />
       )}
     </div>

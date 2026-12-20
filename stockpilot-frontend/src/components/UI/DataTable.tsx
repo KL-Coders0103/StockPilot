@@ -1,4 +1,3 @@
-
 import React from 'react';
 import EmptyState from './EmptyState';
 import SkeletonLoader from './SkeletonLoader';
@@ -53,14 +52,25 @@ export function DataTable<T>({
     onSortChange({ key: col.key, direction: nextDir });
   };
 
+  const tableWrapClass =
+    'overflow-x-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]';
+  const thClass =
+    'px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)] border-b border-[var(--color-border)] bg-[var(--color-surface-2)]';
+  const tdClass =
+    'px-4 py-3 text-sm text-[var(--color-text)] border-b border-[var(--color-border)]';
+
   if (loading) {
     return (
-      <div className={`sp-table-wrap ${className}`}>
-        <table className="sp-table">
+      <div className={`${tableWrapClass} ${className}`}>
+        <table className="w-full border-collapse">
           <thead>
             <tr>
               {columns.map((c) => (
-                <th key={c.key} style={{ width: c.width, textAlign: c.align }}>
+                <th
+                  key={c.key}
+                  className={thClass}
+                  style={{ width: c.width, textAlign: c.align }}
+                >
                   {c.header}
                 </th>
               ))}
@@ -70,7 +80,7 @@ export function DataTable<T>({
             {Array.from({ length: skeletonRows }).map((_, i) => (
               <tr key={i}>
                 {columns.map((c) => (
-                  <td key={c.key}>
+                  <td key={c.key} className={tdClass}>
                     <SkeletonLoader height="16px" />
                   </td>
                 ))}
@@ -93,8 +103,8 @@ export function DataTable<T>({
   }
 
   return (
-    <div className={`sp-table-wrap ${className}`}>
-      <table className="sp-table">
+    <div className={`${tableWrapClass} ${className}`}>
+      <table className="w-full border-collapse">
         <thead>
           <tr>
             {columns.map((col) => {
@@ -102,6 +112,7 @@ export function DataTable<T>({
               return (
                 <th
                   key={col.key}
+                  className={thClass}
                   style={{ width: col.width, textAlign: col.align }}
                   aria-sort={
                     isActive
@@ -116,11 +127,11 @@ export function DataTable<T>({
                   {col.sortable ? (
                     <button
                       type="button"
-                      className="sp-table__sort"
+                      className="inline-flex items-center gap-1 font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                       onClick={() => handleSort(col)}
                     >
                       {col.header}
-                      <span className="sp-table__sort-icon" aria-hidden="true">
+                      <span className="text-xs" aria-hidden="true">
                         {isActive ? (sort.direction === 'asc' ? '▲' : '▼') : '↕'}
                       </span>
                     </button>
@@ -138,7 +149,11 @@ export function DataTable<T>({
             return (
               <tr
                 key={key}
-                className={onRowClick ? 'sp-table__row--clickable' : ''}
+                className={`last:border-b-0 ${
+                  onRowClick
+                    ? 'cursor-pointer hover:bg-[var(--color-surface-2)] transition-colors'
+                    : ''
+                }`}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 tabIndex={onRowClick ? 0 : undefined}
                 onKeyDown={
@@ -153,12 +168,14 @@ export function DataTable<T>({
                 }
               >
                 {columns.map((col) => (
-                  <td key={col.key} style={{ textAlign: col.align }}>
+                  <td
+                    key={col.key}
+                    className={tdClass}
+                    style={{ textAlign: col.align }}
+                  >
                     {col.render
                       ? col.render(row)
-                      : String(
-                          (row as Record<string, unknown>)[col.key] ?? ''
-                        )}
+                      : String((row as Record<string, unknown>)[col.key] ?? '')}
                   </td>
                 ))}
               </tr>

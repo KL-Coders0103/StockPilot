@@ -1,10 +1,87 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
+  /* Brand */
   --color-espresso: #2a0e00;
   --color-brown: #5a1f00;
   --color-rust: #a63a00;
   --color-orange: #ff6a00;
   --color-peach: #ffb36b;
   --color-cream: #ffe2c2;
+}
+
+@theme {
+  --color-bg: #faf5f0;
+  --color-surface: #ffffff;
+  --color-surface-2: #f6ede4;
+  --color-text: #2a0e00;
+  --color-text-muted: #7c6a5d;
+  --color-border: #eadcd0;
+  --color-primary: #ff6a00;
+  --color-primary-hover: #a63a00;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+.light {
+  --color-bg: #faf5f0;
+  --color-surface: #ffffff;
+  --color-surface-2: #f6ede4;
+  --color-text: #2a0e00;
+  --color-text-muted: #7c6a5d;
+  --color-border: #eadcd0;
+}
+
+.dark {
+  --color-bg: #0f0c0a;
+  --color-surface: #1a1512;
+  --color-surface-2: #241d18;
+  --color-text: #f5ede6;
+  --color-text-muted: #b9a99a;
+  --color-border: #2f251e;
+}
+
+html,
+body,
+.sp-card,
+aside,
+header,
+main {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .sp-page {
+    padding: 0 !important;
+  }
+  .sp-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+  body {
+    background: white !important;
+  }
 }

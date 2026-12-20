@@ -1,8 +1,8 @@
-// frontend/src/portals/business/BusinessLayout.tsx
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../store/authStore";
 import type { Role } from "../../store/authStore";
 import Button from "../../components/ui/Button";
+import Topbar from "../../components/layouts/Topbar";
 
 function getBasePath(role: Role | null): string {
   switch (role) {
@@ -116,6 +116,13 @@ export default function BusinessLayout() {
       roles: ["OWNER", "MANAGER"],
     },
     {
+      label: "Loyalty",
+      path: `${base}/loyalty/program`,
+      roles: ["OWNER", "MANAGER"],
+    },
+    { label: "Tax / GST", path: `${base}/tax`, roles: ["OWNER"] },
+    { label: "Currency", path: `${base}/currency`, roles: ["OWNER"] },
+    {
       label: "Payments",
       path: `${base}/payments`,
       roles: ["OWNER", "MANAGER"],
@@ -170,11 +177,14 @@ export default function BusinessLayout() {
         </Button>
       </aside>
 
-      <main className="flex-1 p-6">
-        <div className="mb-4 text-sm text-brown">
-          Logged in as: <span className="font-semibold">{role}</span>
+      <main className="flex-1 flex flex-col">
+        <Topbar />
+        <div className="p-6 flex-1">
+          <div className="mb-4 text-sm text-brown">
+            Logged in as: <span className="font-semibold">{role}</span>
+          </div>
+          <Outlet />
         </div>
-        <Outlet />
       </main>
     </div>
   );
