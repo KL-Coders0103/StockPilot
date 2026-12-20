@@ -1,17 +1,17 @@
 // frontend/src/features/sales/PosSalePage.tsx
-import { useMemo, useState } from 'react';
-import PageHeader from '../../components/UI/PageHeader';
-import Input from '../../components/UI/Input';
-import Select from '../../components/UI/Select';
-import Button from '../../components/UI/Button';
-import Card, { CardHeader, CardBody } from '../../components/UI/Card';
-import Badge from '../../components/UI/Badge';
-import { api } from '../../services/api';
-import { useToast } from '../../components/UI/ToastContext';
-import { getErrorMessage } from '../../utils/errorHelper';
-import { useProducts } from '../products/useProducts';
-import { useBranches } from '../businesses/useBranches';
-import type { Product } from '../products/types';
+import { useMemo, useState } from "react";
+import PageHeader from "../../components/ui/PageHeader";
+import Input from "../../components/ui/Input";
+import Select from "../../components/ui/Select";
+import Button from "../../components/ui/Button";
+import Card, { CardHeader, CardBody } from "../../components/ui/Card";
+import Badge from "../../components/ui/Badge";
+import { api } from "../../services/api";
+import { useToast } from "../../components/ui/ToastContext";
+import { getErrorMessage } from "../../utils/errorHelper";
+import { useProducts } from "../products/useProducts";
+import { useBranches } from "../businesses/useBranches";
+import type { Product } from "../products/types";
 
 interface CartItem {
   product: Product;
@@ -21,11 +21,13 @@ interface CartItem {
 export default function PosSalePage() {
   const toast = useToast();
   const { branches } = useBranches();
-  const [search, setSearch] = useState('');
-  const [branchId, setBranchId] = useState('');
+  const [search, setSearch] = useState("");
+  const [branchId, setBranchId] = useState("");
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [paymentMethod, setPaymentMethod] = useState<'CASH' | 'ONLINE_GATEWAY'>('CASH');
-  const [discount, setDiscount] = useState('0');
+  const [paymentMethod, setPaymentMethod] = useState<"CASH" | "ONLINE_GATEWAY">(
+    "CASH",
+  );
+  const [discount, setDiscount] = useState("0");
   const [submitting, setSubmitting] = useState(false);
 
   const { products, loading } = useProducts({
@@ -39,7 +41,7 @@ export default function PosSalePage() {
       const existing = prev.find((c) => c.product.id === product.id);
       if (existing) {
         return prev.map((c) =>
-          c.product.id === product.id ? { ...c, qty: c.qty + 1 } : c
+          c.product.id === product.id ? { ...c, qty: c.qty + 1 } : c,
         );
       }
       return [...prev, { product, qty: 1 }];
@@ -52,31 +54,31 @@ export default function PosSalePage() {
       return;
     }
     setCart((prev) =>
-      prev.map((c) => (c.product.id === productId ? { ...c, qty } : c))
+      prev.map((c) => (c.product.id === productId ? { ...c, qty } : c)),
     );
   };
 
   const subtotal = useMemo(
     () => cart.reduce((sum, c) => sum + c.product.sellingPrice * c.qty, 0),
-    [cart]
+    [cart],
   );
   const discountNum = Number(discount) || 0;
   const total = Math.max(0, subtotal - discountNum);
 
   const completeSale = async () => {
     if (cart.length === 0) {
-      toast.error('Cart is empty', 'Add at least one product');
+      toast.error("Cart is empty", "Add at least one product");
       return;
     }
     if (!branchId) {
-      toast.error('Branch required', 'Select a branch before checkout');
+      toast.error("Branch required", "Select a branch before checkout");
       return;
     }
     setSubmitting(true);
     try {
       const idempotencyKey = `pos-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       await api.post(
-        '/sales',
+        "/sales",
         {
           branchId,
           discount: discountNum,
@@ -88,14 +90,17 @@ export default function PosSalePage() {
           })),
         },
         {
-          headers: { 'Idempotency-Key': idempotencyKey },
-        }
+          headers: { "Idempotency-Key": idempotencyKey },
+        },
       );
-      toast.success('Sale completed', 'Invoice generated and stock deducted');
+      toast.success("Sale completed", "Invoice generated and stock deducted");
       setCart([]);
-      setDiscount('0');
+      setDiscount("0");
     } catch (err: unknown) {
-      toast.error('Checkout failed', getErrorMessage(err, 'Could not complete sale'));
+      toast.error(
+        "Checkout failed",
+        getErrorMessage(err, "Could not complete sale"),
+      );
     } finally {
       setSubmitting(false);
     }
@@ -123,8 +128,11 @@ export default function PosSalePage() {
               value={branchId}
               required
               options={[
-                { value: '', label: 'Select branch' },
-                ...branches.map((b) => ({ value: b.id, label: `${b.name} (${b.code})` })),
+                { value: "", label: "Select branch" },
+                ...branches.map((b) => ({
+                  value: b.id,
+                  label: `${b.name} (${b.code})`,
+                })),
               ]}
               onChange={(e) => setBranchId(e.target.value)}
             />
@@ -163,18 +171,39 @@ export default function PosSalePage() {
             <CardHeader title="Cart" subtitle={`${cart.length} items`} />
             <CardBody className="space-y-3">
               {cart.length === 0 ? (
-                <p className="text-sm text-gray-500">Click a product to add to cart.</p>
+                <p className="text-sm text-gray-500">
+                  Click a product to add to cart.
+                </p>
               ) : (
                 cart.map((c) => (
-                  <div key={c.product.id} className="flex justify-between items-center border-b pb-2">
+                  <div
+                    key={c.product.id}
+                    className="flex justify-between items-center border-b pb-2"
+                  >
                     <div>
-                      <div className="font-medium text-sm">{c.product.name}</div>
-                      <div className="text-xs text-gray-500">₹{c.product.sellingPrice} x {c.qty}</div>
+                      <div className="font-medium text-sm">
+                        {c.product.name}
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        ₹{c.product.sellingPrice} x {c.qty}
+                      </div>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Button size="sm" variant="ghost" onClick={() => updateQty(c.product.id, c.qty - 1)}>−</Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => updateQty(c.product.id, c.qty - 1)}
+                      >
+                        −
+                      </Button>
                       <span className="text-sm font-semibold">{c.qty}</span>
-                      <Button size="sm" variant="ghost" onClick={() => updateQty(c.product.id, c.qty + 1)}>+</Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => updateQty(c.product.id, c.qty + 1)}
+                      >
+                        +
+                      </Button>
                     </div>
                   </div>
                 ))
@@ -192,10 +221,15 @@ export default function PosSalePage() {
                 label="Payment Method"
                 value={paymentMethod}
                 options={[
-                  { value: 'CASH', label: 'Cash' },
-                  { value: 'ONLINE_GATEWAY', label: 'Online Gateway (Card/UPI)' },
+                  { value: "CASH", label: "Cash" },
+                  {
+                    value: "ONLINE_GATEWAY",
+                    label: "Online Gateway (Card/UPI)",
+                  },
                 ]}
-                onChange={(e) => setPaymentMethod(e.target.value as 'CASH' | 'ONLINE_GATEWAY')}
+                onChange={(e) =>
+                  setPaymentMethod(e.target.value as "CASH" | "ONLINE_GATEWAY")
+                }
               />
 
               <div className="border-t pt-3 space-y-1 text-sm">

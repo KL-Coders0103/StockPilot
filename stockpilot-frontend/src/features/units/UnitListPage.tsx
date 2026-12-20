@@ -1,10 +1,10 @@
 // frontend/src/features/units/UnitListPage.tsx
 import { useState } from "react";
-import PageHeader from "../../components/UI/PageHeader";
-import DataTable, { type Column } from "../../components/UI/DataTable";
-import Badge from "../../components/UI/Badge";
-import Button from "../../components/UI/Button";
-import EmptyState from "../../components/UI/EmptyState";
+import PageHeader from "../../components/ui/PageHeader";
+import DataTable, { type Column } from "../../components/ui/DataTable";
+import Badge from "../../components/ui/Badge";
+import Button from "../../components/ui/Button";
+import EmptyState from "../../components/ui/EmptyState";
 import { useUnits } from "./useUnits";
 import UnitFormModal from "./UnitFormModal";
 import type { Unit } from "./types";

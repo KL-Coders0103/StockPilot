@@ -1,10 +1,10 @@
 // frontend/src/features/units/UnitFormModal.tsx
 import { useState } from "react";
-import Modal from "../../components/UI/Modal";
-import Input from "../../components/UI/Input";
-import Button from "../../components/UI/Button";
+import Modal from "../../components/ui/Modal";
+import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
 import { api } from "../../services/api";
-import { useToast } from "../../components/UI/ToastContext";
+import { useToast } from "../../components/ui/ToastContext";
 import { getErrorMessage } from "../../utils/errorHelper";
 import type { Unit } from "./types";
 
@@ -15,12 +15,7 @@ interface Props {
   unit?: Unit | null;
 }
 
-export default function UnitFormModal({
-  open,
-  onClose,
-  onSaved,
-  unit,
-}: Props) {
+export default function UnitFormModal({ open, onClose, onSaved, unit }: Props) {
   const toast = useToast();
   const [name, setName] = useState(unit?.name ?? "");
   const [abbreviation, setAbbreviation] = useState(unit?.abbreviation ?? "");
@@ -44,7 +39,11 @@ export default function UnitFormModal({
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={unit ? "Edit Unit" : "New Unit"}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={unit ? "Edit Unit" : "New Unit"}
+    >
       <form onSubmit={onSubmit} className="space-y-4">
         <Input
           label="Unit Name"

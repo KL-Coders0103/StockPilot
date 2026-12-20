@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { useNavigate, Link, useLocation } from 'react-router-dom';
-import axios from 'axios';
-import { api } from '../../services/api';
-import { useAuthStore, defaultLandingFor } from '../../store/authStore';
-import Button from '../../components/UI/Button';
-import Input from '../../components/UI/Input';
-import Card from '../../components/UI/Card';
-import PageHeader from '../../components/UI/PageHeader';
-import Alert from '../../components/UI/Alert';
+import { useState } from "react";
+import { useNavigate, Link, useLocation } from "react-router-dom";
+import axios from "axios";
+import { api } from "../../services/api";
+import { useAuthStore, defaultLandingFor } from "../../store/authStore";
+import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
+import Card from "../../components/ui/Card";
+import PageHeader from "../../components/ui/PageHeader";
+import Alert from "../../components/ui/Alert";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -20,10 +20,10 @@ export default function LoginPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
     try {
-      const { data } = await api.post('/auth/login', { email, password });
+      const { data } = await api.post("/auth/login", { email, password });
       setAuth({
         accessToken: data.accessToken,
         refreshToken: data.refreshToken,
@@ -37,10 +37,10 @@ export default function LoginPage() {
       const from = (location.state as { from?: string } | null)?.from;
       const isValidFrom =
         from &&
-        from.startsWith('/') &&
-        from !== '/403' &&
-        from !== '/login' &&
-        from !== '/portal/login';
+        from.startsWith("/") &&
+        from !== "/403" &&
+        from !== "/login" &&
+        from !== "/portal/login";
 
       const landing = defaultLandingFor(data.principalType, data.role);
       navigate(isValidFrom ? from : landing, { replace: true });
@@ -48,14 +48,14 @@ export default function LoginPage() {
       if (axios.isAxiosError(err)) {
         // US-AUTH-02: never reveal whether the email exists
         if (err.response?.status === 401) {
-          setError('Invalid email or password.');
+          setError("Invalid email or password.");
         } else if (!err.response) {
-          setError('Cannot reach server. Check your connection.');
+          setError("Cannot reach server. Check your connection.");
         } else {
-          setError(err.response.data?.message || 'Login failed.');
+          setError(err.response.data?.message || "Login failed.");
         }
       } else {
-        setError('Login failed.');
+        setError("Login failed.");
       }
     } finally {
       setLoading(false);
@@ -99,7 +99,10 @@ export default function LoginPage() {
 
           <div className="text-center mt-6 text-sm space-y-2">
             <div>
-              <Link to="/forgot-password" className="text-orange hover:underline">
+              <Link
+                to="/forgot-password"
+                className="text-orange hover:underline"
+              >
                 Forgot password?
               </Link>
             </div>

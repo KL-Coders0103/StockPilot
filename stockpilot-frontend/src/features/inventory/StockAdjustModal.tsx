@@ -1,12 +1,12 @@
 // frontend/src/features/inventory/StockAdjustModal.tsx
-import { useState } from 'react';
-import Modal from '../../components/UI/Modal';
-import Input from '../../components/UI/Input';
-import Select from '../../components/UI/Select';
-import Button from '../../components/UI/Button';
-import { api } from '../../services/api';
-import { useToast } from '../../components/UI/ToastContext';
-import { getErrorMessage } from '../../utils/errorHelper';
+import { useState } from "react";
+import Modal from "../../components/ui/Modal";
+import Input from "../../components/ui/Input";
+import Select from "../../components/ui/Select";
+import Button from "../../components/ui/Button";
+import { api } from "../../services/api";
+import { useToast } from "../../components/ui/ToastContext";
+import { getErrorMessage } from "../../utils/errorHelper";
 
 interface Props {
   open: boolean;
@@ -17,11 +17,11 @@ interface Props {
 export default function StockAdjustModal({ open, onClose, onSaved }: Props) {
   const toast = useToast();
   const [form, setForm] = useState({
-    productId: '',
-    branchId: '',
-    quantity: '0',
-    direction: 'IN' as 'IN' | 'OUT',
-    reason: '',
+    productId: "",
+    branchId: "",
+    quantity: "0",
+    direction: "IN" as "IN" | "OUT",
+    reason: "",
   });
   const [saving, setSaving] = useState(false);
 
@@ -31,22 +31,22 @@ export default function StockAdjustModal({ open, onClose, onSaved }: Props) {
     try {
       const qty = Math.abs(Number(form.quantity));
       if (!qty || Number.isNaN(qty)) {
-        toast.error('Invalid quantity', 'Enter a positive quantity');
+        toast.error("Invalid quantity", "Enter a positive quantity");
         setSaving(false);
         return;
       }
-      const signedQty = form.direction === 'IN' ? qty : -qty;
-      await api.post('/inventory/adjust', {
+      const signedQty = form.direction === "IN" ? qty : -qty;
+      await api.post("/inventory/adjust", {
         productId: form.productId,
         branchId: form.branchId,
         quantity: signedQty,
         reason: form.reason,
       });
-      toast.success('Stock adjusted', 'New adjustment movement recorded');
+      toast.success("Stock adjusted", "New adjustment movement recorded");
       onSaved();
       onClose();
     } catch (err: unknown) {
-      toast.error('Failed', getErrorMessage(err, 'Could not adjust stock'));
+      toast.error("Failed", getErrorMessage(err, "Could not adjust stock"));
     } finally {
       setSaving(false);
     }
@@ -71,11 +71,11 @@ export default function StockAdjustModal({ open, onClose, onSaved }: Props) {
           label="Direction"
           value={form.direction}
           onChange={(e) =>
-            setForm({ ...form, direction: e.target.value as 'IN' | 'OUT' })
+            setForm({ ...form, direction: e.target.value as "IN" | "OUT" })
           }
           options={[
-            { value: 'IN', label: 'Increase (+)' },
-            { value: 'OUT', label: 'Decrease (−)' },
+            { value: "IN", label: "Increase (+)" },
+            { value: "OUT", label: "Decrease (−)" },
           ]}
           required
         />

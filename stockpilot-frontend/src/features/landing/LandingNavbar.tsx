@@ -1,6 +1,6 @@
 // frontend/src/features/landing/LandingNavbar.tsx
-import { Link } from 'react-router-dom';
-import Button from '../../components/UI/Button';
+import { Link } from "react-router-dom";
+import Button from "../../components/ui/Button";
 
 export default function LandingNavbar() {
   return (
@@ -11,17 +11,27 @@ export default function LandingNavbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
-          <a href="#features" className="hover:text-orange-600">Features</a>
-          <a href="#portals" className="hover:text-orange-600">Portals</a>
-          <a href="#how-it-works" className="hover:text-orange-600">How it works</a>
+          <a href="#features" className="hover:text-orange-600">
+            Features
+          </a>
+          <a href="#portals" className="hover:text-orange-600">
+            Portals
+          </a>
+          <a href="#how-it-works" className="hover:text-orange-600">
+            How it works
+          </a>
         </nav>
 
         <div className="flex items-center gap-2">
           <Link to="/portal/login">
-            <Button variant="ghost" size="sm">Portal Login</Button>
+            <Button variant="ghost" size="sm">
+              Portal Login
+            </Button>
           </Link>
           <Link to="/login">
-            <Button variant="secondary" size="sm">Sign In</Button>
+            <Button variant="secondary" size="sm">
+              Sign In
+            </Button>
           </Link>
           <Link to="/register" className="hidden sm:block">
             <Button size="sm">Get Started</Button>

@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import Modal from '../../components/UI/Modal';
-import Input from '../../components/UI/Input';
-import Select from '../../components/UI/Select';
-import Button from '../../components/UI/Button';
-import { api } from '../../services/api';
-import { useToast } from '../../components/UI/ToastContext';
-import { getErrorMessage } from '../../utils/errorHelper';
-import { useCategories } from '../categories/useCategories';
-import { useUnits } from '../units/useUnits';
-import type { Product } from './types';
+import { useState } from "react";
+import Modal from "../../components/ui/Modal";
+import Input from "../../components/ui/Input";
+import Select from "../../components/ui/Select";
+import Button from "../../components/ui/Button";
+import { api } from "../../services/api";
+import { useToast } from "../../components/ui/ToastContext";
+import { getErrorMessage } from "../../utils/errorHelper";
+import { useCategories } from "../categories/useCategories";
+import { useUnits } from "../units/useUnits";
+import type { Product } from "./types";
 
 interface Props {
   open: boolean;
@@ -17,18 +17,23 @@ interface Props {
   product?: Product | null;
 }
 
-export default function ProductFormModal({ open, onClose, onSaved, product }: Props) {
+export default function ProductFormModal({
+  open,
+  onClose,
+  onSaved,
+  product,
+}: Props) {
   const toast = useToast();
   const { categories } = useCategories();
   const { units } = useUnits();
 
   const [form, setForm] = useState({
-    name: product?.name ?? '',
-    sku: product?.sku ?? '',
-    barcode: product?.barcode ?? '',
-    hsnCode: product?.hsnCode ?? '',
-    categoryId: product?.categoryId ?? '',
-    unitId: product?.unitId ?? '',
+    name: product?.name ?? "",
+    sku: product?.sku ?? "",
+    barcode: product?.barcode ?? "",
+    hsnCode: product?.hsnCode ?? "",
+    categoryId: product?.categoryId ?? "",
+    unitId: product?.unitId ?? "",
     purchasePrice: product?.purchasePrice ?? 0,
     sellingPrice: product?.sellingPrice ?? 0,
     reorderLevel: product?.reorderLevel ?? 0,
@@ -49,22 +54,30 @@ export default function ProductFormModal({ open, onClose, onSaved, product }: Pr
         purchasePrice: Number(form.purchasePrice),
         sellingPrice: Number(form.sellingPrice),
         reorderLevel: Number(form.reorderLevel),
-        currencyCode: 'INR',
+        currencyCode: "INR",
       };
       if (product) await api.put(`/products/${product.id}`, payload);
-      else await api.post('/products', payload);
-      toast.success(product ? 'Product updated' : 'Product created');
+      else await api.post("/products", payload);
+      toast.success(product ? "Product updated" : "Product created");
       await onSaved();
       onClose();
     } catch (err: unknown) {
-      toast.error('Failed', getErrorMessage(err, 'Check SKU/barcode uniqueness'));
+      toast.error(
+        "Failed",
+        getErrorMessage(err, "Check SKU/barcode uniqueness"),
+      );
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={product ? 'Edit Product' : 'Add Product'} size="lg">
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={product ? "Edit Product" : "Add Product"}
+      size="lg"
+    >
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Input
@@ -94,7 +107,7 @@ export default function ProductFormModal({ open, onClose, onSaved, product }: Pr
             label="Category"
             value={form.categoryId}
             options={[
-              { value: '', label: 'Select category' },
+              { value: "", label: "Select category" },
               ...categories.map((c) => ({ value: c.id, label: c.name })),
             ]}
             onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
@@ -103,8 +116,11 @@ export default function ProductFormModal({ open, onClose, onSaved, product }: Pr
             label="Unit"
             value={form.unitId}
             options={[
-              { value: '', label: 'Select unit' },
-              ...units.map((u) => ({ value: u.id, label: `${u.name} (${u.code})` })),
+              { value: "", label: "Select unit" },
+              ...units.map((u) => ({
+                value: u.id,
+                label: `${u.name} (${u.code})`,
+              })),
             ]}
             onChange={(e) => setForm({ ...form, unitId: e.target.value })}
           />
@@ -113,7 +129,9 @@ export default function ProductFormModal({ open, onClose, onSaved, product }: Pr
             type="number"
             step="0.01"
             value={form.purchasePrice}
-            onChange={(e) => setForm({ ...form, purchasePrice: Number(e.target.value) })}
+            onChange={(e) =>
+              setForm({ ...form, purchasePrice: Number(e.target.value) })
+            }
           />
           <Input
             label="Selling Price"
@@ -121,14 +139,18 @@ export default function ProductFormModal({ open, onClose, onSaved, product }: Pr
             step="0.01"
             value={form.sellingPrice}
             required
-            onChange={(e) => setForm({ ...form, sellingPrice: Number(e.target.value) })}
+            onChange={(e) =>
+              setForm({ ...form, sellingPrice: Number(e.target.value) })
+            }
           />
           <Input
             label="Reorder Level"
             type="number"
             step="0.001"
             value={form.reorderLevel}
-            onChange={(e) => setForm({ ...form, reorderLevel: Number(e.target.value) })}
+            onChange={(e) =>
+              setForm({ ...form, reorderLevel: Number(e.target.value) })
+            }
           />
         </div>
         <div className="flex justify-end gap-2 pt-2">

@@ -1,33 +1,33 @@
 // frontend/src/features/purchases/PurchaseListPage.tsx
-import { useState } from 'react';
-import PageHeader from '../../components/UI/PageHeader';
-import DataTable, { type Column } from '../../components/UI/DataTable';
-import Pagination from '../../components/UI/Pagination';
-import Badge from '../../components/UI/Badge';
-import Select from '../../components/UI/Select';
-import Button from '../../components/UI/Button';
-import EmptyState from '../../components/UI/EmptyState';
-import { usePurchases } from '../purchases/usePurchases';
-import PurchaseFormModal from '../purchases/PurchaseFormModal';
-import PurchaseReceiveModal from '../purchases/PurchaseReceiveModal';
-import type { PurchaseOrder, PurchaseStatus } from '../purchases/types';
+import { useState } from "react";
+import PageHeader from "../../components/ui/PageHeader";
+import DataTable, { type Column } from "../../components/ui/DataTable";
+import Pagination from "../../components/ui/Pagination";
+import Badge from "../../components/ui/Badge";
+import Select from "../../components/ui/Select";
+import Button from "../../components/ui/Button";
+import EmptyState from "../../components/ui/EmptyState";
+import { usePurchases } from "../purchases/usePurchases";
+import PurchaseFormModal from "../purchases/PurchaseFormModal";
+import PurchaseReceiveModal from "../purchases/PurchaseReceiveModal";
+import type { PurchaseOrder, PurchaseStatus } from "../purchases/types";
 
 const STATUS_VARIANT: Record<
   PurchaseStatus,
-  'neutral' | 'info' | 'warning' | 'success' | 'purple' | 'danger'
+  "neutral" | "info" | "warning" | "success" | "purple" | "danger"
 > = {
-  DRAFT: 'neutral',
-  SUBMITTED: 'info',
-  PARTIALLY_RECEIVED: 'warning',
-  RECEIVED: 'success',
-  CLOSED: 'purple',
-  CANCELLED: 'danger',
+  DRAFT: "neutral",
+  SUBMITTED: "info",
+  PARTIALLY_RECEIVED: "warning",
+  RECEIVED: "success",
+  CLOSED: "purple",
+  CANCELLED: "danger",
 };
 
 export default function PurchaseListPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState("");
   const [createOpen, setCreateOpen] = useState(false);
   const [receiving, setReceiving] = useState<PurchaseOrder | null>(null);
 
@@ -39,45 +39,45 @@ export default function PurchaseListPage() {
 
   const columns: Column<PurchaseOrder>[] = [
     {
-      key: 'poNumber',
-      header: 'PO Number',
+      key: "poNumber",
+      header: "PO Number",
       render: (o) => <span className="font-semibold">{o.poNumber}</span>,
     },
     {
-      key: 'supplierName',
-      header: 'Supplier',
-      render: (o) => o.supplierName || '—',
+      key: "supplierName",
+      header: "Supplier",
+      render: (o) => o.supplierName || "—",
     },
     {
-      key: 'branchName',
-      header: 'Branch',
-      render: (o) => o.branchName || '—',
+      key: "branchName",
+      header: "Branch",
+      render: (o) => o.branchName || "—",
     },
     {
-      key: 'createdAt',
-      header: 'Date',
+      key: "createdAt",
+      header: "Date",
       render: (o) => new Date(o.createdAt).toLocaleDateString(),
     },
     {
-      key: 'totalAmount',
-      header: 'Total',
-      align: 'right',
+      key: "totalAmount",
+      header: "Total",
+      align: "right",
       render: (o) => `₹${Number(o.totalAmount ?? 0).toFixed(2)}`,
     },
     {
-      key: 'status',
-      header: 'Status',
+      key: "status",
+      header: "Status",
       render: (o) => (
         <Badge variant={STATUS_VARIANT[o.status]} dot>
-          {o.status.replace('_', ' ')}
+          {o.status.replace("_", " ")}
         </Badge>
       ),
     },
     {
-      key: 'actions',
-      header: '',
+      key: "actions",
+      header: "",
       render: (o) =>
-        o.status === 'SUBMITTED' || o.status === 'PARTIALLY_RECEIVED' ? (
+        o.status === "SUBMITTED" || o.status === "PARTIALLY_RECEIVED" ? (
           <Button
             size="sm"
             onClick={(e) => {
@@ -112,13 +112,13 @@ export default function PurchaseListPage() {
             setPage(1);
           }}
           options={[
-            { value: '', label: 'All statuses' },
-            { value: 'DRAFT', label: 'Draft' },
-            { value: 'SUBMITTED', label: 'Submitted' },
-            { value: 'PARTIALLY_RECEIVED', label: 'Partially Received' },
-            { value: 'RECEIVED', label: 'Received' },
-            { value: 'CLOSED', label: 'Closed' },
-            { value: 'CANCELLED', label: 'Cancelled' },
+            { value: "", label: "All statuses" },
+            { value: "DRAFT", label: "Draft" },
+            { value: "SUBMITTED", label: "Submitted" },
+            { value: "PARTIALLY_RECEIVED", label: "Partially Received" },
+            { value: "RECEIVED", label: "Received" },
+            { value: "CLOSED", label: "Closed" },
+            { value: "CANCELLED", label: "Cancelled" },
           ]}
         />
       </div>

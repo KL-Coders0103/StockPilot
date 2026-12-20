@@ -1,14 +1,13 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { api } from "../../services/api";
-import Button from "../../components/UI/Button";
-import Input from "../../components/UI/Input";
-import Card from "../../components/UI/Card";
-import PageHeader from "../../components/UI/PageHeader";
-import EmptyState from "../../components/UI/EmptyState";
-import Alert from "../../components/UI/Alert";
+import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
+import Card from "../../components/ui/Card";
+import PageHeader from "../../components/ui/PageHeader";
+import EmptyState from "../../components/ui/EmptyState";
+import Alert from "../../components/ui/Alert";
 
 /**
  * Password reset request page.
