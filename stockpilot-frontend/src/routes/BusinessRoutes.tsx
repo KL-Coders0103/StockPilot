@@ -15,6 +15,9 @@ import BranchListPage from "../features/businesses/BranchListPage";
 import EmployeeListPage from "../features/businesses/EmployeeListPage";
 import SupplierListPage from "../features/suppliers/SupplierListPage";
 import CustomerListPage from "../features/customers/CustomerListPage";
+import SupplierDetailPage from "../features/suppliers/SupplierDetailPage";
+import CustomerDetailPage from "../features/customers/CustomerDetailPage";
+import BusinessSettingsPage from "../features/businesses/BusinessSettingsPage";
 
 // Inventory
 import InventoryOverviewPage from "../features/inventory/InventoryOverviewPage";
@@ -27,6 +30,10 @@ import StockOutPage from "../features/inventory/StockOutPage";
 import PurchaseListPage from "../features/purchases/PurchaseListPage";
 import PosSalePage from "../features/sales/PosSalePage";
 import SalesListPage from "../features/sales/SalesListPage";
+import SaleDetailPage from "../features/sales/SaleDetailPage";
+import SaleReturnListPage from "../features/sales/SaleReturnListPage";
+import PurchaseDetailPage from "../features/purchases/PurchaseDetailPage";
+import PurchaseReturnListPage from "../features/purchases/PurchaseReturnListPage";
 
 // Other modules
 import DashboardPage from "../features/dashboard/DashboardPage";
@@ -44,6 +51,15 @@ import GstConfigPage from "../features/tax/GstConfigPage";
 import EInvoicePage from "../features/tax/EInvoicePage";
 import FxRateHistoryPage from "../features/currency/FxRateHistoryPage";
 
+import PaymentListPage from "../features/payments/PaymentListPage";
+import PaymentDetailPage from "../features/payments/PaymentDetailPage";
+import PaymentGatewaySettingsPage from "../features/payments/PaymentGatewaySettingsPage";
+import AuditLogListPage from "../features/audit/AuditLogListPage";
+import GlobalSearchPage from "../features/search/GlobalSearchPage";
+import SubscriptionsPage from "../features/subscriptions/SubscriptionsPage";
+import IntegrationsPage from "../features/integrations/IntegrationsPage";
+import AiAssistantPage from "../features/ai-assistants/AiAssistantPage";
+
 const businessChildren: RouteObject[] = [
   { index: true, element: <Navigate to="dashboard" replace /> },
   { path: "dashboard", element: <DashboardPage /> },
@@ -60,11 +76,8 @@ const businessChildren: RouteObject[] = [
 
   // Customers
   { path: "customers", element: <CustomerListPage /> },
-  { path: "customers/:id", element: <PagePlaceholder title="Customer Form" /> },
-  {
-    path: "customers/:id/sales",
-    element: <PagePlaceholder title="Customer Purchase History" />,
-  },
+  { path: "customers/:id", element: <CustomerDetailPage /> },
+  { path: "customers/:id/sales", element: <CustomerDetailPage /> },
 
   // Expenses
   { path: "expenses", element: <ExpenseListPage /> },
@@ -97,43 +110,21 @@ const businessChildren: RouteObject[] = [
     element: <PagePlaceholder title="Stock Transfers" />,
   },
   { path: "inventory/valuation", element: <InventoryValuationPage /> },
-
-  // Suppliers & Purchases
+  // Suppliers
   { path: "suppliers", element: <SupplierListPage /> },
-  { path: "suppliers/:id", element: <PagePlaceholder title="Supplier Form" /> },
-  {
-    path: "suppliers/:id/purchases",
-    element: <PagePlaceholder title="Supplier Purchase History" />,
-  },
-  {
-    path: "suppliers/:id/payments",
-    element: <PagePlaceholder title="Supplier Payments" />,
-  },
-  {
-    path: "suppliers/:id/products",
-    element: <PagePlaceholder title="Supplier Products" />,
-  },
-  {
-    path: "suppliers/:id/performance",
-    element: <PagePlaceholder title="Supplier Performance" />,
-  },
+  { path: "suppliers/:id", element: <SupplierDetailPage /> },
+  { path: "suppliers/:id/purchases", element: <SupplierDetailPage /> },
+  { path: "suppliers/:id/payments", element: <SupplierDetailPage /> },
+  { path: "suppliers/:id/products", element: <SupplierDetailPage /> },
+  { path: "suppliers/:id/performance", element: <SupplierDetailPage /> },
   {
     path: "suppliers/compare",
     element: <PagePlaceholder title="Supplier Comparison" />,
   },
   { path: "purchases", element: <PurchaseListPage /> },
-  {
-    path: "purchases/:id",
-    element: <PagePlaceholder title="Purchase Order Details" />,
-  },
-  {
-    path: "purchases/:id/receipts",
-    element: <PagePlaceholder title="Goods Receipt History" />,
-  },
-  {
-    path: "purchase-returns",
-    element: <PagePlaceholder title="Purchase Returns" />,
-  },
+  { path: "purchases/:id", element: <PurchaseDetailPage /> },
+  { path: "purchases/:id/receipts", element: <PurchaseDetailPage /> },
+  { path: "purchase-returns", element: <PurchaseReturnListPage /> },
   {
     path: "purchase-returns/:id",
     element: <PagePlaceholder title="Purchase Return Form" />,
@@ -141,23 +132,14 @@ const businessChildren: RouteObject[] = [
 
   // Sales
   { path: "sales", element: <SalesListPage /> },
-  { path: "sales/:id", element: <PagePlaceholder title="Sale Details" /> },
-  { path: "sales-returns", element: <PagePlaceholder title="Sales Returns" /> },
-  {
-    path: "sales-returns/:id",
-    element: <PagePlaceholder title="Sales Return Form" />,
-  },
+  { path: "sales/:id", element: <SaleDetailPage /> },
+  { path: "sales-returns", element: <SaleReturnListPage /> },
+  { path: "pos/returns", element: <SaleReturnListPage /> },
 
   // Payments
-  { path: "payments", element: <PagePlaceholder title="Payments" /> },
-  {
-    path: "payments/:id",
-    element: <PagePlaceholder title="Payment Details" />,
-  },
-  {
-    path: "payments/settings",
-    element: <PagePlaceholder title="Payment Gateway Settings" />,
-  },
+  { path: "payments", element: <PaymentListPage /> },
+  { path: "payments/:id", element: <PaymentDetailPage /> },
+  { path: "payments/settings", element: <PaymentGatewaySettingsPage /> },
 
   // Reports
   { path: "reports", element: <ReportsHomePage /> },
@@ -207,21 +189,27 @@ const businessChildren: RouteObject[] = [
     path: "notifications/preferences",
     element: <NotificationPreferencesPage />,
   },
-  { path: "audit-logs", element: <PagePlaceholder title="Audit Logs" /> },
+  // Audit
+  { path: "audit-logs", element: <AuditLogListPage /> },
   {
     path: "audit-logs/:id",
     element: <PagePlaceholder title="Audit Log Details" />,
   },
-
-  // Settings & Search
-  { path: "settings", element: <PagePlaceholder title="Settings" /> },
-  { path: "search", element: <PagePlaceholder title="Global Search" /> },
+  // Settings
+  { path: "settings", element: <BusinessSettingsPage /> },
+  // Search
+  { path: "search", element: <GlobalSearchPage /> },
 
   // POS nested under role base
   { path: "pos", element: <Navigate to="new-sale" replace /> },
   { path: "pos/new-sale", element: <PosSalePage /> },
   { path: "pos/sales", element: <SalesListPage /> },
   { path: "pos/returns", element: <PagePlaceholder title="Returns" /> },
+
+  // Subscriptions / Integrations / AI
+  { path: "subscriptions", element: <SubscriptionsPage /> },
+  { path: "integrations", element: <IntegrationsPage /> },
+  { path: "ai-assistant", element: <AiAssistantPage /> },
 ];
 
 const businessRoutes: RouteObject[] = [

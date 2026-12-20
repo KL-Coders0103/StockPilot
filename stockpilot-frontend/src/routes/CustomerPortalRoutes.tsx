@@ -1,4 +1,3 @@
-// frontend/src/routes/CustomerPortalRoutes.tsx
 import type { RouteObject } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 import RouteGuard from "../app/RouteGuard";
@@ -7,6 +6,7 @@ import CustomerDashboardPage from "../portals/customer/CustomerPortalDashboard";
 import CustomerOrdersPage from "../portals/customer/CustomerOrdersPage";
 import CustomerLoyaltyPage from "../portals/customer/CustomerLoyaltyPage";
 import CustomerProfilePage from "../portals/customer/CustomerProfilePage";
+import CustomerNotificationsPage from '../portals/customer/CustomerNotificationsPage';
 const customerPortalRoutes: RouteObject = {
   path: "/customer",
   element: (
@@ -20,6 +20,7 @@ const customerPortalRoutes: RouteObject = {
     { path: "orders", element: <CustomerOrdersPage /> },
     { path: "loyalty", element: <CustomerLoyaltyPage /> },
     { path: "profile", element: <CustomerProfilePage /> },
+    { path: 'notifications', element: <CustomerNotificationsPage /> },
   ],
 };
 

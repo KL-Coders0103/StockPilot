@@ -1,4 +1,3 @@
-// frontend/src/features/purchases/types.ts
 export type PurchaseStatus =
   | 'DRAFT'
   | 'SUBMITTED'
@@ -15,6 +14,16 @@ export interface PurchaseLine {
   orderedQty: number;
   receivedQty?: number;
   unitPrice: number;
+  lineTotal?: number;
+}
+
+export interface PurchaseReceipt {
+  id: string;
+  poId: string;
+  receivedAt: string;
+  receivedBy?: string;
+  notes?: string;
+  lines?: Array<{ productId: string; productName?: string; receivedQty: number }>;
 }
 
 export interface PurchaseOrder {
@@ -26,6 +35,8 @@ export interface PurchaseOrder {
   branchName?: string;
   status: PurchaseStatus;
   totalAmount: number;
+  currencyCode?: string;
   createdAt: string;
   lines: PurchaseLine[];
+  receipts?: PurchaseReceipt[];
 }

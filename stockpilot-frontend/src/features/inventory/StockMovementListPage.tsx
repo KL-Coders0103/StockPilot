@@ -1,4 +1,3 @@
-// frontend/src/features/inventory/StockMovementListPage.tsx
 import { useState } from "react";
 import PageHeader from "../../components/ui/PageHeader";
 import DataTable, { type Column } from "../../components/ui/DataTable";
@@ -11,6 +10,7 @@ import { useStockMovements } from "./useInventory";
 import type { StockMovement, MovementType } from "./types";
 import StockAdjustModal from "./StockAdjustModal";
 import StockTransferModal from "./StockTransferModal";
+import { exportToCsv } from "../../utils/csvExport";
 
 const TYPE_VARIANT: Record<
   MovementType,
@@ -34,7 +34,6 @@ export default function StockMovementListPage() {
   const [adjustOpen, setAdjustOpen] = useState(false);
   const [transferOpen, setTransferOpen] = useState(false);
 
-  // Hooks MUST be at the top of the component
   const { movements, total, loading, error, refetch } = useStockMovements({
     page: page - 1,
     size: 20,
@@ -86,6 +85,18 @@ export default function StockMovementListPage() {
     { key: "actorName", header: "By" },
   ];
 
+  const handleExport = () => {
+    exportToCsv("stock-movements", movements, [
+      { key: "createdAt", header: "Date" },
+      { key: "productName", header: "Product" },
+      { key: "sku", header: "SKU" },
+      { key: "type", header: "Type" },
+      { key: "quantity", header: "Quantity" },
+      { key: "reference", header: "Reference" },
+      { key: "actorName", header: "By" },
+    ]);
+  };
+
   return (
     <div className="sp-page">
       <PageHeader
@@ -93,6 +104,9 @@ export default function StockMovementListPage() {
         subtitle="Immutable ledger of all inventory changes (US-INV-07)"
         actions={
           <div className="flex gap-2">
+            <Button variant="secondary" onClick={handleExport}>
+              Export CSV
+            </Button>
             <Button variant="secondary" onClick={() => setTransferOpen(true)}>
               Transfer Stock
             </Button>

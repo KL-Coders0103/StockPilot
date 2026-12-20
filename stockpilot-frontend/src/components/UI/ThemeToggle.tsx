@@ -1,24 +1,30 @@
 import { useEffect, useState } from 'react';
+import { Sun, Moon } from 'lucide-react';
 
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(() => {
+  const [dark, setDark] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return localStorage.getItem('sp_theme') === 'dark';
+    return localStorage.getItem('theme') === 'dark';
   });
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
-    localStorage.setItem('sp_theme', dark ? 'dark' : 'light');
+    const root = document.documentElement;
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
   }, [dark]);
+
+  const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
 
   return (
     <button
       type="button"
       onClick={() => setDark((d) => !d)}
-      className="px-2 py-1 text-sm rounded border border-current"
-      aria-label="Toggle theme"
+      aria-label={label}
+      title={label}
+      className="p-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-2)] text-[var(--color-text)] transition-colors"
     >
-      {dark ? '☀️' : '🌙'}
+      {dark ? <Moon size={18} /> : <Sun size={18} />}
     </button>
   );
 }

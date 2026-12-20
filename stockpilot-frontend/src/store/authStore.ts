@@ -1,7 +1,15 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-export type Role = 'OWNER' | 'MANAGER' | 'INVENTORY_STAFF' | 'CASHIER';
-export type PrincipalType = 'BUSINESS_MEMBER' | 'SUPPLIER_PORTAL';
+export type Role =
+  | "SUPER ADMIN"
+  | "OWNER"
+  | "MANAGER"
+  | "INVENTORY_STAFF"
+  | "CASHIER";
+export type PrincipalType =
+  | "BUSINESS_MEMBER"
+  | "SUPPLIER_PORTAL"
+  | "CUSTOMER_PORTAL";
 
 interface AuthState {
   accessToken: string | null;
@@ -16,12 +24,12 @@ interface AuthState {
 }
 
 export const useAuthStore = create<AuthState>()((set) => ({
-  accessToken: localStorage.getItem('accessToken'),
-  refreshToken: localStorage.getItem('refreshToken'),
-  userId: localStorage.getItem('userId'),
-  businessId: localStorage.getItem('businessId'),
-  role: localStorage.getItem('role') as Role | null,
-  principalType: localStorage.getItem('principalType') as PrincipalType | null,
+  accessToken: localStorage.getItem("accessToken"),
+  refreshToken: localStorage.getItem("refreshToken"),
+  userId: localStorage.getItem("userId"),
+  businessId: localStorage.getItem("businessId"),
+  role: localStorage.getItem("role") as Role | null,
+  principalType: localStorage.getItem("principalType") as PrincipalType | null,
   hydrated: true,
 
   setAuth: (data) => {
@@ -33,18 +41,20 @@ export const useAuthStore = create<AuthState>()((set) => ({
       role: (data.role ?? null) as Role | null,
       principalType: (data.principalType ?? null) as PrincipalType | null,
     };
-    if (next.accessToken) localStorage.setItem('accessToken', next.accessToken);
-    else localStorage.removeItem('accessToken');
-    if (next.refreshToken) localStorage.setItem('refreshToken', next.refreshToken);
-    else localStorage.removeItem('refreshToken');
-    if (next.userId) localStorage.setItem('userId', next.userId);
-    else localStorage.removeItem('userId');
-    if (next.businessId) localStorage.setItem('businessId', next.businessId);
-    else localStorage.removeItem('businessId');
-    if (next.role) localStorage.setItem('role', next.role);
-    else localStorage.removeItem('role');
-    if (next.principalType) localStorage.setItem('principalType', next.principalType);
-    else localStorage.removeItem('principalType');
+    if (next.accessToken) localStorage.setItem("accessToken", next.accessToken);
+    else localStorage.removeItem("accessToken");
+    if (next.refreshToken)
+      localStorage.setItem("refreshToken", next.refreshToken);
+    else localStorage.removeItem("refreshToken");
+    if (next.userId) localStorage.setItem("userId", next.userId);
+    else localStorage.removeItem("userId");
+    if (next.businessId) localStorage.setItem("businessId", next.businessId);
+    else localStorage.removeItem("businessId");
+    if (next.role) localStorage.setItem("role", next.role);
+    else localStorage.removeItem("role");
+    if (next.principalType)
+      localStorage.setItem("principalType", next.principalType);
+    else localStorage.removeItem("principalType");
     set(next);
   },
 
@@ -64,19 +74,20 @@ export const useAuthStore = create<AuthState>()((set) => ({
 /** Where each portal/role should land after login. */
 export function defaultLandingFor(
   principalType: PrincipalType | null,
-  role: Role | null
+  role: Role | null,
 ): string {
-  if (principalType === 'SUPPLIER_PORTAL') return '/supplier/dashboard';
+  if (principalType === "SUPPLIER_PORTAL") return "/supplier/dashboard";
   switch (role) {
-    case 'OWNER':
-      return '/owner/dashboard';
-    case 'MANAGER':
-      return '/manager/dashboard';
-    case 'INVENTORY_STAFF':
-      return '/inventory/dashboard';
-    case 'CASHIER':
-      return '/pos/new-sale';
+    case 'SUPER ADMIN': return '/platform-admin/dashboard';
+    case "OWNER":
+      return "/owner/dashboard";
+    case "MANAGER":
+      return "/manager/dashboard";
+    case "INVENTORY_STAFF":
+      return "/inventory/dashboard";
+    case "CASHIER":
+      return "/pos/new-sale";
     default:
-      return '/login';
+      return "/login";
   }
 }

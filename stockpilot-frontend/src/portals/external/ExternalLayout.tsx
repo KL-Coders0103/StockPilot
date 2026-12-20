@@ -1,7 +1,8 @@
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../store/authStore";
 import type { PrincipalType } from "../../store/authStore";
-import Button from "../../components/UI/Button";
+import Button from "../../components/ui/Button";
+import Topbar from "../../components/layouts/Topbar";
 
 interface MenuItem {
   label: string;
@@ -10,8 +11,16 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { label: "Dashboard", path: "/supplier/dashboard", portal: "SUPPLIER_PORTAL" },
-  { label: "Purchase Orders", path: "/supplier/purchase-orders", portal: "SUPPLIER_PORTAL" },
+  {
+    label: "Dashboard",
+    path: "/supplier/dashboard",
+    portal: "SUPPLIER_PORTAL",
+  },
+  {
+    label: "Purchase Orders",
+    path: "/supplier/purchase-orders",
+    portal: "SUPPLIER_PORTAL",
+  },
   { label: "Invoices", path: "/supplier/invoices", portal: "SUPPLIER_PORTAL" },
   { label: "Profile", path: "/supplier/profile", portal: "SUPPLIER_PORTAL" },
 ];
@@ -58,7 +67,10 @@ export default function ExternalLayout() {
       </header>
 
       <main className="p-6">
-        <Outlet />
+        <Topbar />
+        <div className="mt-4">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

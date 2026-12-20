@@ -7,6 +7,7 @@ import EmptyState from '../../components/ui/EmptyState';
 import { useExpenses } from './useExpenses';
 import ExpenseFormModal from './ExpenseFormModal';
 import type { Expense } from './types';
+import { exportToCsv } from '../../utils/csvExport';
 
 export default function ExpenseListPage() {
   const { expenses, loading, error, refetch } = useExpenses();
@@ -32,11 +33,7 @@ export default function ExpenseListPage() {
       render: (e) =>
         e.expenseDate ? new Date(e.expenseDate).toLocaleDateString() : '—',
     },
-    {
-      key: 'description',
-      header: 'Description',
-      render: (e) => e.description || '—',
-    },
+    { key: 'description', header: 'Description', render: (e) => e.description || '—' },
     {
       key: 'actions',
       header: '',
@@ -55,20 +52,33 @@ export default function ExpenseListPage() {
     },
   ];
 
+  const handleExport = () => {
+    exportToCsv('expenses', expenses, [
+      { key: 'category', header: 'Category' },
+      { key: 'amount', header: 'Amount' },
+      { key: 'currencyCode', header: 'Currency' },
+      { key: 'expenseDate', header: 'Date' },
+      { key: 'description', header: 'Description' },
+    ]);
+  };
+
   return (
     <div className="sp-page">
       <PageHeader
         title="Expenses"
         subtitle="Track operating expenses (US-EXP-01)"
         actions={
-          <Button
-            onClick={() => {
-              setEditing(null);
-              setModalOpen(true);
-            }}
-          >
-            Add Expense
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="secondary" onClick={handleExport}>Export CSV</Button>
+            <Button
+              onClick={() => {
+                setEditing(null);
+                setModalOpen(true);
+              }}
+            >
+              Add Expense
+            </Button>
+          </div>
         }
       />
 

@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
-import { api } from "../../services/api";
-import { getErrorMessage } from "../../utils/errorHelper";
-import type { Customer } from "./types";
+import { useCallback, useEffect, useState } from 'react';
+import { api } from '../../services/api';
+import { getErrorMessage } from '../../utils/errorHelper';
+import type { Customer } from './types';
 
 export function useCustomers() {
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -10,12 +10,12 @@ export function useCustomers() {
 
   const fetchCustomers = useCallback(async () => {
     try {
-      const res = await api.get("/customers");
+      const res = await api.get('/customers');
       const data = res.data?.data ?? res.data ?? [];
       setCustomers(Array.isArray(data) ? data : []);
       setError(null);
     } catch (err: unknown) {
-      setError(getErrorMessage(err, "Could not load customers"));
+      setError(getErrorMessage(err, 'Could not load customers'));
       setCustomers([]);
     } finally {
       setLoading(false);
@@ -26,7 +26,7 @@ export function useCustomers() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await api.get("/customers");
+        const res = await api.get('/customers');
         if (!cancelled) {
           const data = res.data?.data ?? res.data ?? [];
           setCustomers(Array.isArray(data) ? data : []);
@@ -34,7 +34,7 @@ export function useCustomers() {
         }
       } catch (err: unknown) {
         if (!cancelled) {
-          setError(getErrorMessage(err, "Could not load customers"));
+          setError(getErrorMessage(err, 'Could not load customers'));
           setCustomers([]);
         }
       } finally {

@@ -1,4 +1,3 @@
-// frontend/src/features/customerPortal/CustomerPortalDashboard.tsx
 import PageHeader from "../../components/ui/PageHeader";
 import Card, { CardHeader, CardBody } from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
