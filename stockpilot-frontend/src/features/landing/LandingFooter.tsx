@@ -26,7 +26,7 @@ export default function LandingFooter() {
           <ul className="space-y-1 text-sm text-cream/70">
             <li><Link to="/login" className="hover:underline">Business Login</Link></li>
             <li><Link to="/register" className="hover:underline">Create Business</Link></li>
-            <li><Link to="/portal/login" className="hover:underline">Supplier / Customer Portal</Link></li>
+            <li><Link to="/portal/login" className="hover:underline">Supplier Portal</Link></li>
           </ul>
         </div>
 

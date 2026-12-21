@@ -113,7 +113,7 @@ export default function LoginPage() {
             </div>
             <div className="pt-2 border-t border-gray-200">
               <Link to="/portal/login" className="text-orange hover:underline">
-                Supplier / Customer Portal →
+                Supplier Portal →
               </Link>
             </div>
           </div>

@@ -66,10 +66,6 @@ const PORTALS = [
     role: "Supplier Portal",
     desc: "View assigned POs, acknowledge delivery, upload invoices.",
   },
-  {
-    role: "Customer Portal",
-    desc: "View own orders, download invoices, check & redeem loyalty.",
-  },
 ];
 
 export default function LandingPage() {
@@ -87,7 +83,7 @@ export default function LandingPage() {
         </h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
           StockPilot brings inventory, POS, purchasing, GST e-invoicing,
-          multi-branch transfers, loyalty, supplier/customer portals and AI
+          multi-branch transfers, loyalty, the supplier portal and AI
           insights into one reliable web app.
         </p>
 
@@ -102,7 +98,7 @@ export default function LandingPage() {
           </Link>
           <Link to="/portal/login">
             <Button variant="ghost" size="lg">
-              Supplier / Customer Portal
+              Supplier Portal
             </Button>
           </Link>
         </div>
@@ -188,7 +184,7 @@ export default function LandingPage() {
               Sell & track in real time
             </h3>
             <p className="text-sm text-gray-600 mt-1">
-              Use POS, invite suppliers/customers to portals, and view live
+              Use POS, invite suppliers to the portal, and view live
               analytics.
             </p>
           </Card>
