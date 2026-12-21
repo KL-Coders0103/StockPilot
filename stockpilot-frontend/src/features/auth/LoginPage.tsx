@@ -3,11 +3,21 @@ import { useNavigate, Link, useLocation } from "react-router-dom";
 import axios from "axios";
 import { api } from "../../services/api";
 import { useAuthStore, defaultLandingFor } from "../../store/authStore";
+import type { Role } from "../../store/authStore";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import Card from "../../components/ui/Card";
 import PageHeader from "../../components/ui/PageHeader";
 import Alert from "../../components/ui/Alert";
+
+const ROLE_MAP: Record<string, Role> = {
+  OWNER: "OWNER",
+  MANAGER: "MANAGER",
+  INVENTORY_STAFF: "INVENTORY_STAFF",
+  INVENTORY: "INVENTORY_STAFF",
+  "INVENTORY STAFF": "INVENTORY_STAFF",
+  CASHIER: "CASHIER",
+};
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -24,29 +34,40 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const { data } = await api.post("/auth/login", { email, password });
+
+      const rawRole = String(data.role ?? "").toUpperCase();
+      const normalizedRole: Role | null = ROLE_MAP[rawRole] ?? null;
+      if (!normalizedRole) {
+        setError("Your account role is not recognized.");
+        return;
+      }
+
+      localStorage.removeItem("role");
+      localStorage.removeItem("principalType");
+      localStorage.removeItem("accessToken");
+
       setAuth({
         accessToken: data.accessToken,
         refreshToken: data.refreshToken,
         userId: data.userId,
         businessId: data.businessId,
-        role: data.role,
-        principalType: data.principalType,
+        role: normalizedRole,
+        principalType: "BUSINESS_MEMBER",
       });
 
-      // Use from only if it's a valid business path (not /403, /login, etc.)
       const from = (location.state as { from?: string } | null)?.from;
       const isValidFrom =
-        from &&
+        !!from &&
         from.startsWith("/") &&
         from !== "/403" &&
+        from !== "/404" &&
         from !== "/login" &&
         from !== "/portal/login";
 
-      const landing = defaultLandingFor(data.principalType, data.role);
-      navigate(isValidFrom ? from : landing, { replace: true });
+      const landing = defaultLandingFor("BUSINESS_MEMBER", normalizedRole);
+      navigate(isValidFrom ? from! : landing, { replace: true });
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
-        // US-AUTH-02: never reveal whether the email exists
         if (err.response?.status === 401) {
           setError("Invalid email or password.");
         } else if (!err.response) {
@@ -99,10 +120,7 @@ export default function LoginPage() {
 
           <div className="text-center mt-6 text-sm space-y-2">
             <div>
-              <Link
-                to="/forgot-password"
-                className="text-orange hover:underline"
-              >
+              <Link to="/forgot-password" className="text-orange hover:underline">
                 Forgot password?
               </Link>
             </div>

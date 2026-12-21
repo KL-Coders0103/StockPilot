@@ -75,7 +75,6 @@ export function defaultLandingFor(
 ): string {
   if (principalType === "SUPPLIER_PORTAL") return "/supplier/dashboard";
   switch (role) {
-    case 'SUPER ADMIN': return '/platform-admin/dashboard';
     case "OWNER":
       return "/owner/dashboard";
     case "MANAGER":
@@ -83,7 +82,7 @@ export function defaultLandingFor(
     case "INVENTORY_STAFF":
       return "/inventory/dashboard";
     case "CASHIER":
-      return "/pos/new-sale";
+      return "/pos";
     default:
       return "/login";
   }

@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/ui/PageHeader';
 import Card, { CardHeader, CardBody } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
+import Tabs from '../../components/ui/Tabs';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import ErrorState from '../../components/ui/ErrorState';
 import { api } from '../../services/api';
-
+import CustomerSalesTab from './CustomerSalesTab';
 
 interface CustomerDetail {
   id: string;
@@ -18,32 +20,35 @@ interface CustomerDetail {
   status: 'ACTIVE' | 'INACTIVE';
 }
 
-type TabKey = 'sales' | 'loyalty';
-
 export default function CustomerDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
   const [customer, setCustomer] = useState<CustomerDetail | null>(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<TabKey>('sales');
+  const [tab, setTab] = useState<string>('sales');
 
-  if (loading && id) {
+  useEffect(() => {
+    if (!id) return;
+    let cancelled = false;
     (async () => {
       try {
         const res = await api.get(`/customers/${id}`);
-        setCustomer(res.data?.data ?? res.data ?? null);
+        if (!cancelled) setCustomer(res.data?.data ?? res.data ?? null);
       } catch {
-        setCustomer(null);
+        if (!cancelled) setCustomer(null);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     })();
-  }
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   if (loading) {
     return (
-      <div className="p-6">
+      <div className="sp-page">
         <SkeletonLoader height="200px" />
       </div>
     );
@@ -56,7 +61,7 @@ export default function CustomerDetailPage() {
           title="Customer Details"
           backButton={<Button variant="ghost" onClick={() => navigate(-1)}>← Back</Button>}
         />
-        <p className="text-sm text-red-600">Customer not found</p>
+        <ErrorState title="Customer not found" description="No customer record matches this ID." />
       </div>
     );
   }
@@ -66,14 +71,10 @@ export default function CustomerDetailPage() {
       <PageHeader
         title={customer.name}
         subtitle={customer.email || customer.phone || 'Customer'}
-        backButton={
-          <Button variant="ghost" onClick={() => navigate(-1)}>
-            ← Back
-          </Button>
-        }
+        backButton={<Button variant="ghost" onClick={() => navigate(-1)}>← Back</Button>}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card padding="lg">
           <CardHeader title="Contact" />
           <CardBody className="text-sm space-y-1">
@@ -91,9 +92,7 @@ export default function CustomerDetailPage() {
               </Badge>
             }
           />
-          <CardBody className="text-sm">
-            Account status: {customer.status}
-          </CardBody>
+          <CardBody className="text-sm">Account status: {customer.status}</CardBody>
         </Card>
         <Card padding="lg">
           <CardHeader title="Address" />
@@ -101,33 +100,23 @@ export default function CustomerDetailPage() {
         </Card>
       </div>
 
-      <div className="flex gap-2 border-b mb-4">
-        {([
-          { key: 'sales', label: 'Purchase History' },
-          { key: 'loyalty', label: 'Loyalty' },
-        ] as { key: TabKey; label: string }[]).map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => setTab(t.key)}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
-              tab === t.key
-                ? 'border-orange-500 text-orange-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
       <Card padding="lg">
-        <CardBody className="text-sm text-gray-600">
-          {tab === 'sales' &&
-            'This customer’s purchase history will appear here (GET /customers/:id/sales).'}
-          {tab === 'loyalty' &&
-            'Loyalty balance and immutable points history will appear here (GET /customers/:id/loyalty).'}
-        </CardBody>
+        <Tabs
+          activeKey={tab}
+          onChange={setTab}
+          items={[
+            { key: 'sales', label: 'Purchase History' },
+            { key: 'loyalty', label: 'Loyalty' },
+          ]}
+        >
+          {tab === 'sales' ? (
+            <CustomerSalesTab customerId={customer.id} />
+          ) : (
+            <p className="text-sm text-(--color-text-muted)">
+              Loyalty balance and immutable points history will appear here (GET /customers/:id/loyalty).
+            </p>
+          )}
+        </Tabs>
       </Card>
     </div>
   );

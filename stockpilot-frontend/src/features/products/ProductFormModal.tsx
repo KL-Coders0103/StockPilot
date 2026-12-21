@@ -119,7 +119,7 @@ export default function ProductFormModal({
               { value: "", label: "Select unit" },
               ...units.map((u) => ({
                 value: u.id,
-                label: `${u.name} (${u.code})`,
+                label: `${u.name} (${u.abbreviation})`,
               })),
             ]}
             onChange={(e) => setForm({ ...form, unitId: e.target.value })}

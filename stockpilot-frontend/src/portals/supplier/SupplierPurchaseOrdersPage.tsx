@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/ui/PageHeader';
 import DataTable, { type Column } from '../../components/ui/DataTable';
 import Badge from '../../components/ui/Badge';
@@ -7,6 +8,7 @@ import { useSupplierPurchaseOrders } from '../../features/supplierPortal/useSupp
 import type { SupplierPO } from '../../features/supplierPortal/useSupplierPortal';
 
 export default function SupplierPurchaseOrdersPage() {
+  const navigate = useNavigate();
   const { orders, loading, error, refetch } = useSupplierPurchaseOrders();
 
   const columns: Column<SupplierPO>[] = [
@@ -47,6 +49,7 @@ export default function SupplierPurchaseOrdersPage() {
           data={orders}
           rowKey={(o) => o.id}
           loading={loading}
+          onRowClick={(o) => navigate(o.id)}
           emptyTitle="No purchase orders assigned"
           emptyDescription="Orders assigned to your supplier account will appear here."
         />
