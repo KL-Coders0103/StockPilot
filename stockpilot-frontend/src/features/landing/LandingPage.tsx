@@ -133,7 +133,7 @@ export default function LandingPage() {
       </section>
 
       {/* PORTALS */}
-      <section id="portals" className="bg-white border-y border-gray-200 py-16">
+      <section id="portals" className="bg-(--color-surface) border-y border-(--color-border) py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold">One app, role-aware portals</h2>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/ui/PageHeader';
 import DataTable, { type Column } from '../../components/ui/DataTable';
 import Pagination from '../../components/ui/Pagination';
@@ -84,8 +84,13 @@ export default function PurchaseListPage() {
         title="Purchase Orders"
         subtitle="Create draft POs, receive stock, and track supplier orders (US-PO-01, US-PO-02)"
         actions={
-          <div className="flex gap-2">
-            <Button variant="secondary" onClick={handleExport}>Export CSV</Button>
+          <div className="flex gap-2 flex-wrap">
+            <Link to="../purchase-returns">
+              <Button variant="secondary">Purchase Returns</Button>
+            </Link>
+            <Button variant="secondary" onClick={handleExport}>
+              Export CSV
+            </Button>
             <Button onClick={() => setCreateOpen(true)}>New Purchase Order</Button>
           </div>
         }

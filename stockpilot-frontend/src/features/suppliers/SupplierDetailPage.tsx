@@ -1,14 +1,20 @@
-import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import PageHeader from '../../components/ui/PageHeader';
 import Card, { CardHeader, CardBody } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
+import Tabs from '../../components/ui/Tabs';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import ErrorState from '../../components/ui/ErrorState';
 import { api } from '../../services/api';
 import { useToast } from '../../components/ui/ToastContext';
 import { getErrorMessage } from '../../utils/errorHelper';
+import SupplierPurchasesTab from './SupplierPurchasesTab';
+import SupplierPaymentsTab from './SupplierPaymentsTab';
+import SupplierProductsTab from './SupplierProductsTab';
+import SupplierPerformanceTab from './SupplierPerformanceTab';
 
 interface SupplierDetail {
   id: string;
@@ -22,33 +28,43 @@ interface SupplierDetail {
   portalInvited?: boolean;
 }
 
-type TabKey = 'purchases' | 'payments' | 'products' | 'performance';
+function resolveTab(pathname: string): string {
+  if (pathname.endsWith('/payments')) return 'payments';
+  if (pathname.endsWith('/products')) return 'products';
+  if (pathname.endsWith('/performance')) return 'performance';
+  return 'purchases';
+}
 
 export default function SupplierDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const toast = useToast();
 
   const [supplier, setSupplier] = useState<SupplierDetail | null>(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<TabKey>('purchases');
+  const [tab, setTab] = useState<string>(() => resolveTab(location.pathname));
   const [inviteOpen, setInviteOpen] = useState(false);
   const [revokeOpen, setRevokeOpen] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  // Simple fetch (can be replaced with a hook later)
-  if (loading && id) {
+  useEffect(() => {
+    if (!id) return;
+    let cancelled = false;
     (async () => {
       try {
         const res = await api.get(`/suppliers/${id}`);
-        setSupplier(res.data?.data ?? res.data ?? null);
+        if (!cancelled) setSupplier(res.data?.data ?? res.data ?? null);
       } catch {
-        setSupplier(null);
+        if (!cancelled) setSupplier(null);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     })();
-  }
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   const invitePortal = async () => {
     if (!supplier) return;
@@ -82,7 +98,7 @@ export default function SupplierDetailPage() {
 
   if (loading) {
     return (
-      <div className="p-6">
+      <div className="sp-page">
         <SkeletonLoader height="200px" />
       </div>
     );
@@ -95,7 +111,7 @@ export default function SupplierDetailPage() {
           title="Supplier Details"
           backButton={<Button variant="ghost" onClick={() => navigate(-1)}>← Back</Button>}
         />
-        <p className="text-sm text-red-600">Supplier not found</p>
+        <ErrorState title="Supplier not found" description="No supplier matches this ID." />
       </div>
     );
   }
@@ -105,27 +121,19 @@ export default function SupplierDetailPage() {
       <PageHeader
         title={supplier.name}
         subtitle={supplier.contactPerson || supplier.email || 'Supplier'}
-        backButton={
-          <Button variant="ghost" onClick={() => navigate(-1)}>
-            ← Back
-          </Button>
-        }
+        backButton={<Button variant="ghost" onClick={() => navigate(-1)}>← Back</Button>}
         actions={
           <div className="flex gap-2 flex-wrap">
             {supplier.portalInvited ? (
-              <Button variant="danger" onClick={() => setRevokeOpen(true)}>
-                Revoke Portal
-              </Button>
+              <Button variant="danger" onClick={() => setRevokeOpen(true)}>Revoke Portal</Button>
             ) : (
-              <Button variant="secondary" onClick={() => setInviteOpen(true)}>
-                Invite to Portal
-              </Button>
+              <Button variant="secondary" onClick={() => setInviteOpen(true)}>Invite to Portal</Button>
             )}
           </div>
         }
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card padding="lg">
           <CardHeader title="Contact" />
           <CardBody className="text-sm space-y-1">
@@ -137,11 +145,7 @@ export default function SupplierDetailPage() {
         <Card padding="lg">
           <CardHeader
             title="Status"
-            action={
-              <Badge variant={supplier.status === 'ACTIVE' ? 'success' : 'danger'} dot>
-                {supplier.status}
-              </Badge>
-            }
+            action={<Badge variant={supplier.status === 'ACTIVE' ? 'success' : 'danger'} dot>{supplier.status}</Badge>}
           />
           <CardBody className="text-sm">
             Portal: {supplier.portalInvited ? 'Invited / Active' : 'Not invited'}
@@ -153,35 +157,22 @@ export default function SupplierDetailPage() {
         </Card>
       </div>
 
-      <div className="flex gap-2 border-b mb-4">
-        {([
-          { key: 'purchases', label: 'Purchase History' },
-          { key: 'payments', label: 'Payments' },
-          { key: 'products', label: 'Products' },
-          { key: 'performance', label: 'Performance' },
-        ] as { key: TabKey; label: string }[]).map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => setTab(t.key)}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
-              tab === t.key
-                ? 'border-orange-500 text-orange-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
       <Card padding="lg">
-        <CardBody className="text-sm text-gray-600">
-          {tab === 'purchases' && 'Purchase history for this supplier will appear here (GET /suppliers/:id/purchases).'}
-          {tab === 'payments' && 'Supplier payment tracking will appear here (GET /suppliers/:id/payments).'}
-          {tab === 'products' && 'Products associated with this supplier will appear here (GET /suppliers/:id/products).'}
-          {tab === 'performance' && 'Lead time, delivery reliability and supplier comparison metrics will appear here (GET /suppliers/:id/performance).'}
-        </CardBody>
+        <Tabs
+          activeKey={tab}
+          onChange={setTab}
+          items={[
+            { key: 'purchases', label: 'Purchase History' },
+            { key: 'payments', label: 'Payments' },
+            { key: 'products', label: 'Products' },
+            { key: 'performance', label: 'Performance' },
+          ]}
+        >
+          {tab === 'purchases' && <SupplierPurchasesTab supplierId={supplier.id} />}
+          {tab === 'payments' && <SupplierPaymentsTab supplierId={supplier.id} />}
+          {tab === 'products' && <SupplierProductsTab supplierId={supplier.id} />}
+          {tab === 'performance' && <SupplierPerformanceTab supplierId={supplier.id} />}
+        </Tabs>
       </Card>
 
       <ConfirmDialog

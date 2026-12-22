@@ -16,7 +16,15 @@ export default function RouteGuard({
   const { accessToken, role, principalType, hydrated } = useAuthStore();
   const location = useLocation();
 
-  if (!hydrated) return null;
+  console.log("RouteGuard check", {
+    path: location.pathname,
+    allowedRoles,
+    allowedPortal,
+    role,
+    principalType,
+    hydrated,
+    accessToken: !!accessToken,
+  });  if (!hydrated) return null;
 
   // Not logged in → send to correct login page
   if (!accessToken || !principalType) {
