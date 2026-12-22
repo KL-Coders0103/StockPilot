@@ -6,10 +6,7 @@ export type Role =
   | "MANAGER"
   | "INVENTORY_STAFF"
   | "CASHIER";
-export type PrincipalType =
-  | "BUSINESS_MEMBER"
-  | "SUPPLIER_PORTAL"
-  | "CUSTOMER_PORTAL";
+export type PrincipalType = "BUSINESS_MEMBER" | "SUPPLIER_PORTAL";
 
 interface AuthState {
   accessToken: string | null;

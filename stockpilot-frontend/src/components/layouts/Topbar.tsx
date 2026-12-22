@@ -31,8 +31,7 @@ export default function Topbar() {
     navigate("/portal/login", { replace: true });
   };
 
-  const isPortal =
-    principalType === "SUPPLIER_PORTAL" || principalType === "CUSTOMER_PORTAL";
+  const isPortal = principalType === "SUPPLIER_PORTAL";
 
   return (
     <header className="bg-(--color-surface) border-b border-gray-200 px-6 py-3 flex items-center justify-between gap-4">

@@ -6,29 +6,19 @@ import { useAuthStore } from "../../store/authStore";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 
-type PortalKind = "supplier" | "customer";
-
 interface PortalLoginResponse {
   accessToken: string;
   refreshToken: string | null;
   userId: string;
   businessId: string;
   role: null;
-  principalType: "SUPPLIER_PORTAL" | "CUSTOMER_PORTAL";
+  principalType: "SUPPLIER_PORTAL";
 }
 
-const PORTAL_ENDPOINT: Record<PortalKind, string> = {
-  supplier: "/supplier-portal/auth/login",
-  customer: "/customer-portal/auth/login",
-};
-
-const PORTAL_LANDING: Record<PortalKind, string> = {
-  supplier: "/supplier/dashboard",
-  customer: "/customer/dashboard",
-};
+const SUPPLIER_LOGIN_ENDPOINT = "/supplier-portal/auth/login";
+const SUPPLIER_LANDING = "/supplier/dashboard";
 
 export default function PortalLoginPage() {
-  const [portal, setPortal] = useState<PortalKind>("supplier");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -43,7 +33,7 @@ export default function PortalLoginPage() {
     setLoading(true);
     try {
       const { data } = await api.post<PortalLoginResponse>(
-        PORTAL_ENDPOINT[portal],
+        SUPPLIER_LOGIN_ENDPOINT,
         { email, password },
       );
       setAuth({
@@ -56,7 +46,7 @@ export default function PortalLoginPage() {
       });
 
       const from = (location.state as { from?: string } | null)?.from;
-      navigate(from ?? PORTAL_LANDING[portal], { replace: true });
+      navigate(from ?? SUPPLIER_LANDING, { replace: true });
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         if (err.response?.status === 401) {
@@ -82,33 +72,11 @@ export default function PortalLoginPage() {
         noValidate
       >
         <h1 className="text-2xl font-bold mb-2 text-center">
-          {portal === "supplier"
-            ? "Supplier Portal Sign In"
-            : "Customer Portal Sign In"}
+          Supplier Portal Sign In
         </h1>
         <p className="text-sm text-gray-500 mb-4 text-center">
-          {portal === "supplier" ? "For suppliers only" : "For customers only"}
+          For suppliers only
         </p>
-
-        {/* Supplier / Customer Toggle */}
-        <div className="flex gap-2 mb-4">
-          <Button
-            type="button"
-            variant={portal === "supplier" ? "primary" : "ghost"}
-            onClick={() => setPortal("supplier")}
-            className="flex-1"
-          >
-            Supplier
-          </Button>
-          <Button
-            type="button"
-            variant={portal === "customer" ? "primary" : "ghost"}
-            onClick={() => setPortal("customer")}
-            className="flex-1"
-          >
-            Customer
-          </Button>
-        </div>
 
         {error && (
           <div

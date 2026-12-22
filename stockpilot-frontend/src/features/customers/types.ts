@@ -6,5 +6,4 @@ export interface Customer {
   address?: string | null;
   gstin?: string | null;
   status: 'ACTIVE' | 'INACTIVE';
-  portalInvited?: boolean;
 }

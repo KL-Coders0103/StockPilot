@@ -1,28 +1,18 @@
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../store/authStore";
-import type { PrincipalType } from "../../store/authStore";
 import Button from "../../components/ui/Button";
 import Topbar from "../../components/layouts/Topbar";
 
 interface MenuItem {
   label: string;
   path: string;
-  portal: PrincipalType;
 }
 
 const menuItems: MenuItem[] = [
-  {
-    label: "Dashboard",
-    path: "/supplier/dashboard",
-    portal: "SUPPLIER_PORTAL",
-  },
-  {
-    label: "Purchase Orders",
-    path: "/supplier/purchase-orders",
-    portal: "SUPPLIER_PORTAL",
-  },
-  { label: "Invoices", path: "/supplier/invoices", portal: "SUPPLIER_PORTAL" },
-  { label: "Profile", path: "/supplier/profile", portal: "SUPPLIER_PORTAL" },
+  { label: "Dashboard", path: "/supplier/dashboard" },
+  { label: "Purchase Orders", path: "/supplier/purchase-orders" },
+  { label: "Invoices", path: "/supplier/invoices" },
+  { label: "Profile", path: "/supplier/profile" },
 ];
 
 export default function ExternalLayout() {
@@ -33,8 +23,6 @@ export default function ExternalLayout() {
     logout();
     navigate("/portal/login", { replace: true });
   };
-
-  const visible = menuItems.filter((item) => item.portal === principalType);
 
   return (
     <div className="min-h-screen bg-(--color-bg)">
@@ -50,7 +38,7 @@ export default function ExternalLayout() {
         </div>
 
         <nav className="px-4 pb-3 flex gap-2 border-t border-white/10 pt-3">
-          {visible.map((item) => (
+          {menuItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
